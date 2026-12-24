@@ -1,10 +1,8 @@
 import { StrictMode } from 'react'
+import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
-import './index.css'
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// Mount before the browser captures the incoming document for a page transition.
+const root = createRoot(document.getElementById('root'))
+flushSync(() => root.render(<StrictMode><App /></StrictMode>))

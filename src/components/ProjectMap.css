@@ -1,0 +1,128 @@
+.project-map {
+  container-type: inline-size;
+  width: min(100%, 36rem);
+  min-width: 0;
+  justify-self: end;
+}
+.project-map .flow-switch {
+  display: flex;
+  flex-wrap: nowrap;
+  width: fit-content;
+  margin-inline: auto;
+}
+.project-map .flow-switch button, .flow-steps button {
+  padding-inline: clamp(.45rem, 3.25cqi, 1rem);
+  font-size: clamp(.75rem, 3.5cqi, .875rem);
+}
+.flow-steps button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding-inline: 0;
+  gap: .4rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: color var(--motion-fast) ease;
+}
+@container (width < 23.5rem) {
+  .flow-switch button svg { display: none; }
+}
+.flow-stage {
+  width: 100%;
+  max-width: min(36rem, 61svh);
+  aspect-ratio: 5 / 3;
+  isolation: isolate;
+  position: relative;
+  margin: .375rem auto 0;
+  background: radial-gradient(ellipse closest-side, #dde7fa, #f1f5fc 55%, transparent);
+}
+.flow-stage::before, .flow-stage[data-layout="failover"]::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 69%;
+  height: 18%;
+  bottom: 0;
+  left: 15.5%;
+  background: radial-gradient(ellipse closest-side, #1c326838, #4260a716 56%, transparent);
+}
+.flow-stage[data-layout="pipeline"]::before { bottom: 2%; width: 88%; left: 6%; height: 13%; }
+.flow-stage[data-layout="failover"]::before, .flow-stage[data-layout="failover"]::after {
+  width: 38%;
+  left: 7%;
+}
+.flow-stage[data-layout="failover"]::after { left: 55%; }
+.flow-stage canvas, .flow-still { position: absolute; width: 100%; height: 100%; inset: 0; }
+.flow-still { background: url('../assets/scene-previews.webp') 0 0 / 200% 200% no-repeat; }
+[data-layout="pipeline"] .flow-still { background-position: 100% 0; }
+[data-layout="failover"] .flow-still { background-position: 0 100%; }
+[data-layout="failover"] .flow-still[data-selection="1"] { background-position: 100% 100%; }
+.flow-play {
+  position: absolute;
+  display: grid;
+  place-content: center;
+  bottom: 0;
+  right: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-muted);
+  border-radius: 50%;
+}
+.flow-steps {
+  width: min(100%, 30rem);
+  position: relative;
+  display: flex;
+  margin: 0 auto .25rem;
+}
+.flow-steps button { position: relative; flex: 1; border-radius: 0; }
+.flow-steps button span { color: var(--color-muted); font-weight: 500; }
+.flow-steps button[aria-pressed="true"], .flow-steps button[aria-pressed="true"] span { color: var(--color-accent); }
+.flow-steps::after {
+  position: absolute;
+  bottom: -.3125rem;
+  left: 0;
+  height: 2px;
+  background: var(--color-primary);
+  width: calc(100% / var(--step-count));
+  transform: translateX(calc(100% * var(--active-step)));
+  content: "";
+}
+@media (hover: hover) and (pointer: fine) {
+  .flow-play:hover { background: #ffffffbd; color: var(--color-ink); }
+  .flow-steps button:hover { color: var(--color-accent); }
+}
+@media (width < 48rem) {
+  .project-map { justify-self: center; }
+  .flow-stage { max-width: 28rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-input="keyboard"]) .flow-caption p { animation: hero-enter 240ms var(--ease-out); }
+  html:not([data-input="keyboard"]) .flow-steps::after { transition: transform 280ms var(--ease-out); }
+}
+.flow-caption {
+  width: min(100%, 30rem);
+  margin-inline: auto;
+  border-top: 1px solid var(--color-line);
+  padding-top: .875rem;
+}
+.flow-caption h2 {
+  font-size: clamp(.9375rem, 3.6cqi, 1.0625rem);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.flow-caption h2 span { font-size: .8125rem; color: var(--color-accent); margin-right: .375rem; }
+.flow-caption p {
+  color: var(--color-muted);
+  margin: .375rem 0 0;
+  font-size: .9375rem;
+  line-height: 1.65;
+  min-height: 2lh;
+}
+@container (width < 26rem) {
+  .flow-caption p { min-height: 3lh; font-size: .875rem; }
+  .flow-caption .text-link { font-size: .8125rem; }
+}
+@container (width < 21rem) {
+  .flow-caption h2 span { display: block; margin-bottom: .125rem; }
+}

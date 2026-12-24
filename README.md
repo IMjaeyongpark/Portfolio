@@ -17,14 +17,16 @@
 
 - Intro, Skills, Projects, Mini Projects, Career, AI Workspace 순서의 원 페이지 구성
 - AI Workspace: Codex ECC 템플릿 소개, 구성 목록, 작업 규모별 실행 절차 선택
-- 밝은 배경의 반응형 디자인과 좌측 소개·우측 작업 분야로 구성한 Intro
-- 카테고리별 기술 아이콘과 색상 배지
+- 홈에서 VM 자동화·GitOps 배포·SFTP 이중화 장면을 선택하고 단계별 작업과 관련 자료 확인
+- WebGL 2 애니메이션 재생·정지, 화면 이탈 시 자동 정지, 모션 감소 설정과 그래픽 미지원 환경 지원
+- 카테고리별 기술 아이콘과 기술 배지
 - Projects와 Mini Projects에 공통 카드·상세 페이지 적용
 - 카드에 경험 구분(실무·사내 테스트·개인 프로젝트·대학 프로젝트), 결과와 진행 상태 표시
 - 주요·미니 프로젝트는 종료일 기준 최신순으로 노출하며, 종료일이 같으면 시작일이 최근인 프로젝트가 먼저 표시됨
 - 상세 페이지에 구현 흐름과 공개 코드·설정 자료 링크 표시
-- 상세 목차 이동·아키텍처 원본 보기, 본문 바로가기와 키보드 포커스 지원
-- 섹션·기술 카테고리·프로젝트·경력 항목이 처음 보일 때만 실행되는 300ms 등장 효과와 메뉴 인터랙션 (키보드 탐색·모션 감소 설정에서는 이동 효과 생략)
+- 상세 목차의 현재 위치 표시, 트러블슈팅 바로가기, 아키텍처 원본 보기 및 키보드 탐색 지원
+- 지하철 프로젝트에서 활성 서버 전환에 따른 SFTP 접속 오류와 SSH 호스트 키 검증 개선 사례 설명
+- 섹션을 넘길 때의 전환 효과와 항목별 최초 1회 등장 효과 (키보드 탐색·모션 감소 설정 지원)
 - 해시가 포함된 `/assets/` 파일의 장기 캐시 (HTML에는 적용하지 않음)
 - 아키텍처, 파이프라인, 스크린샷 갤러리 지원 (WebP·썸네일 최적화와 PNG 원본 유지)
 - GitHub, 프론트엔드, 백엔드, 블로그, Figma, 데모 등 복수 링크 지원
@@ -58,17 +60,24 @@ npm run preview
 ```text
 src/
 ├── assets/projects/       # 아키텍처·파이프라인·스크린샷
+├── graphics/              # 3D 모델·렌더링·포인터 인터랙션
 ├── components/
 │   ├── Header.jsx
 │   ├── Intro.jsx
+│   ├── ProjectMap.jsx     # 홈 구성도
 │   ├── Skills.jsx
 │   ├── SkillBadge.jsx
 │   ├── Projects.jsx
 │   ├── MiniProjects.jsx
 │   ├── Career.jsx
 │   ├── AIEnvironment.jsx
+│   ├── SectionHeading.jsx # 공통 제목·설명
+│   ├── ProjectList.jsx    # 주요·미니 프로젝트 공통 목록
 │   ├── ProjectCard.jsx    # 공통 카드 템플릿
+│   ├── ProjectSummary.jsx # 목록·상세 공통 요약 및 링크
+│   ├── ProjectCover.jsx   # 카드 일러스트 및 대체 이미지
 │   ├── ProjectDetail.jsx  # 주요·미니 프로젝트 공통 상세 페이지
+│   ├── ProjectNavigation.jsx # 상세 목차와 현재 위치
 │   ├── ProjectImage.jsx   # 최적화 이미지·원본 대체 로딩
 │   ├── Reveal.jsx
 │   ├── Icon.jsx
@@ -77,6 +86,7 @@ src/
 │   ├── portfolio.js       # 브랜드·Intro·외부 링크
 │   ├── skills.js          # 기술 카테고리와 기술 목록
 │   ├── projects.js        # 주요 프로젝트
+│   ├── projectFlows.js    # 구성도별 설명과 단계 연결
 │   ├── miniProjects.js    # 미니 프로젝트
 │   ├── archivedMiniProjects.js # 미노출 프로젝트 원본·복구 안내
 │   ├── aiEnvironment.js   # AI 작업 환경 소개·구성·실행 절차
@@ -90,9 +100,10 @@ src/
 
 | 수정 내용 | 파일 |
 | --- | --- |
-| 상단 브랜드, Intro, 블로그·GitHub | `src/data/portfolio.js` |
+| 상단 브랜드, Intro, 블로그·GitHub, 섹션 제목 및 소개 | `src/data/portfolio.js` |
 | 기술 카테고리와 기술 | `src/data/skills.js` |
 | 주요 프로젝트 | `src/data/projects.js` |
+| 홈 3D 구성도 | `src/data/projectFlows.js` |
 | 미니 프로젝트 | `src/data/miniProjects.js` |
 | 미노출 프로젝트 보관 | `src/data/archivedMiniProjects.js` |
 | 경력 | `src/data/career.js` |
@@ -101,17 +112,21 @@ src/
 
 색상·타이포그래피·여백·모션 기준은 `DESIGN.md`에 정리되어 있으며, 공통 스타일은 `src/index.css`에서 관리합니다. 이미지에는 `architectureWidth` / `architectureHeight` 또는 갤러리의 `width` / `height`를 함께 지정하면 로딩 중 레이아웃 이동을 줄일 수 있습니다.
 
-상단 메뉴는 `Home · Skills · Projects · Career · AI Workspace`로 구성됩니다. `Projects` 메뉴는 주요 프로젝트와 미니 프로젝트를 함께 가리키며, 각 카드 전체를 선택하면 상세 페이지로 이동합니다.
+PC 왼쪽과 모바일 상단에 `Home · Skills · Projects · Career · AI Workspace` 메뉴가 있습니다. `Projects` 메뉴는 주요 프로젝트와 미니 프로젝트를 함께 가리키며, 각 카드 전체를 선택하면 상세 페이지로 이동합니다.
 
-카드는 프로젝트 요약과 결과·진행 상태를 먼저 보여줍니다. 담당 역할은 상세 페이지에서 확인하며, 결과 요약이 없는 카드에는 별도 진행 상태를 표시합니다.
+홈의 구성도는 `projectFlows.js`의 `slug`로 프로젝트를 찾습니다. 제목과 경험 구분은 프로젝트 데이터에서 가져옵니다. 긴 이름은 `caption`으로 줄여 표시할 수 있습니다. `layout`은 3D 장면, `nodes`는 설명 순서, `initial`은 처음 보여줄 단계의 인덱스입니다. 각 단계의 `source`는 같은 프로젝트에 있는 `evidence`의 `id`를 참조합니다. 사내 VM 생성 방식은 Terraform·PowerShell 기반입니다. 구현 방식이 다른 공개 템플릿은 상세 페이지의 안내와 함께 제공합니다.
+
+카드와 상세 페이지에는 경험 구분, 진행 상태(`status`), 기간을 함께 표시합니다. 결과(`outcome`)는 요약 아래에 따로 표시하고, 작업별 검증 수치는 상세 페이지의 주요 구현에 작성합니다.
 
 AI 작업 환경은 소개와 저장소 링크를 먼저 보여주고, 작업 흐름·구성·작업 규모별 절차는 기본적으로 접어 둡니다. `src/data/aiEnvironment.js`에서 모든 문구를 수정할 수 있습니다.
 
 경력의 프로젝트명과 기간은 `career.js`의 `projectExperience(slug, description)`을 통해 프로젝트 데이터에서 가져옵니다. 구축 기간은 `period`, 별도 하자보수 기간은 `maintenancePeriod`로 작성하면 카드·상세·경력에 함께 반영됩니다.
 
-`details`는 기존 문자열 외에 `{ text, sources: ['evidence-id'] }` 형식도 지원합니다. `evidence` 항목의 `id`와 연결하면 해당 설명 바로 아래에 관련 코드 링크가 표시됩니다. `evidenceScope`는 공개 자료와 사내 구현의 차이, 코드에서 확인 가능한 범위를 설명할 때 사용합니다. 자료가 없는 프로젝트는 해당 필드를 생략합니다. 공개 접근이 불가능한 링크·증빙에는 `available: false`를 지정하면 데이터를 보관하면서 UI에서 제외할 수 있습니다. GitOps·IaC 증빙 링크는 이번에 확인한 커밋으로 고정했으므로 구현을 갱신할 때 링크와 설명도 함께 검토하세요.
+`details`는 기존 문자열 외에 선택적으로 소제목을 붙인 `{ title, text, sources: ['evidence-id'] }` 형식도 지원합니다. `evidence` 항목의 `id`와 연결하면 해당 설명 바로 아래에 관련 코드 링크가 표시됩니다. `evidenceScope`는 공개 자료와 사내 구현의 차이, 코드에서 확인 가능한 범위를 설명할 때 사용합니다. 자료가 없는 프로젝트는 해당 필드를 생략합니다. 공개 접근이 불가능한 링크·증빙에는 `available: false`를 지정하면 데이터를 보관하면서 UI에서 제외할 수 있습니다. GitOps·IaC 증빙 링크는 이번에 확인한 커밋으로 고정했으므로 구현을 갱신할 때 링크와 설명도 함께 검토하세요.
 
 `versionInfo`는 `{ title, description }` 목록으로 소스에서 확인한 버전을 기록합니다. `evidence`에 `supplemental: true`를 지정한 보조 링크와 함께 ‘버전·보조 자료 보기’에 접어서 표시됩니다. 주요 구현 링크와 `evidenceScope`의 확인 범위는 항상 표시합니다.
+
+기술 배지의 색상은 `src/data/skills.js`의 카테고리별 `tone`(`blue`, `indigo`, `slate`)으로 정합니다. `skills`에 등록한 기술은 목록과 상세에서도 같은 색으로 표시합니다. Skills & Tools에 추가하지 않고 배지 색상만 맞출 기술은 `related`에 넣습니다. 등록되지 않은 기술은 중립색으로 표시합니다.
 
 기술 배지에는 기술 이름을, 공개 소스에서 확인한 세부 버전은 `versionInfo`에 작성합니다. 지하철 프로젝트의 NiFi 버전 전환과 실제 설치한 DB·OS처럼 작업 내용을 설명하는 데 필요한 버전은 해당 프로젝트의 배지·본문에도 유지합니다.
 
@@ -143,14 +158,13 @@ import pipelineImage from '../assets/projects/pipeline.png'
   experience: '개인 프로젝트',
   status: '개인 환경 구축',
   outcome: '구현 결과 또는 현재 사용 테스트 상태',
-  tone: 'lime',
   title: 'Project Name',
   description: '한 줄 설명',
   period: '2026.01 — 2026.06',
   skills: ['Spring Boot', 'Docker'],
   purpose: '프로젝트 목적',
-  role: ['담당 역할'],
-  details: ['주요 구현 내용'],
+  role: ['백엔드 개발 — 맡은 기능과 담당 범위'],
+  details: [{ title: '구현 주제', text: '기술을 선택한 이유와 구현 방법' }],
   workflow: ['입력', '처리', '결과'],
   challenges: [
     {
@@ -161,7 +175,9 @@ import pipelineImage from '../assets/projects/pipeline.png'
   ],
   troubleshooting: [
     {
+      title: '사례 제목',
       problem: '발생한 문제',
+      cause: '확인한 원인',
       solution: '해결 방법',
       result: '개선 결과',
     },
@@ -200,18 +216,18 @@ import pipelineImage from '../assets/projects/pipeline.png'
 - `experience`: 실무·사내 테스트·개인 프로젝트·대학 프로젝트 등 경험의 성격입니다. 카드와 상세 페이지에 표시합니다.
 - `status`, `outcome`: 담당 범위·진행 상태와 결과 요약입니다. 수치가 있다면 해당 조회·디렉터리 등 측정 대상을 함께 적습니다. 생략하면 해당 영역이 숨겨집니다.
 - `workflow`: 주요 구현 앞에 순서대로 표시할 짧은 단계 이름입니다. 생략하면 기존 구현 목록만 표시합니다.
-- `tone`: `lime`, `blue`, `violet`, `orange`, `cyan` 중 하나를 사용합니다.
+- `role`은 `영역 — 담당 범위` 형식으로 작성하면 영역과 설명이 구분되어 표시됩니다. 일반 문자열도 지원합니다.
 - `github`: 링크가 하나인 경우 저장소 URL을 문자열로 지정할 수 있습니다.
 - `links`: 링크가 여러 개인 경우 `{ label, url }` 객체를 배열로 추가합니다. 카드와 상세 페이지에 함께 표시됩니다.
 - `challenges`: 반복 작업 자동화나 설계 요구사항을 `{ problem, solution, result }` 형식으로 작성합니다. 상세 페이지의 ‘해결 과제’에 표시됩니다.
-- `troubleshooting`: 실제 발생한 오류·성능 저하·운영 문제와 해결 사례를 같은 형식으로 작성합니다. ‘트러블슈팅’에 표시됩니다.
-- 두 항목은 함께 사용할 수 있으며, 생략하거나 `[]`로 지정하면 해당 영역이 숨겨집니다. 표시되는 영역에 따라 번호가 자동으로 이어집니다.
+- `troubleshooting`에는 실제 발생한 문제와 해결 방법을 작성합니다. `title`, `cause`, `result`는 필요한 경우에만 추가합니다.
+- 두 항목은 함께 사용할 수 있으며, 생략하거나 `[]`로 지정하면 해당 영역이 숨겨집니다.
 - `improvements`: 확장 방향이 없으면 생략하거나 `[]`로 지정합니다.
 - `evidenceNote`, `evidence`: ‘코드·설정 자료’에 표시할 설명과 `{ label, url, description }` 링크 목록입니다. 공개 코드·설정·README와 실제 테스트 결과의 범위를 구분합니다. 회사의 비공개 주소·설정·로그는 추가하지 않습니다.
 - `versionInfo`: `{ title, description }` 목록입니다. 확인한 버전 정보이며 기본적으로 접어서 표시합니다. 보조 증빙 링크는 `supplemental: true`로 지정합니다.
 - `achievements`: 논문·수상 등 구현 내용과 구분할 성과를 문자열 배열로 작성합니다. 생략하거나 `[]`로 지정하면 ‘성과’ 영역이 숨겨집니다.
 - `architecture`: 없으면 `''`로 지정합니다.
-- `cover`: 아키텍처 이미지가 없는 카드의 대체 커버입니다. `{ icon: 'database', title: '프로젝트 주제', subtitle: '관련 기술·기능' }` 형식으로 작성합니다. `icon`은 `Icon.jsx`의 아이콘 이름을 사용하며, 생략하면 기본 코드 아이콘·프로젝트명·기술 목록이 표시됩니다. 상세 페이지의 아키텍처 이미지로 사용되지는 않습니다.
+- 카드 표지는 `architecture`에 등록한 도면을 우선 표시합니다. WebP 파일이 있으면 `architectureThumbnail`, `architectureOptimized` 순으로 사용하며, 상세 페이지에서 원본을 열 수 있습니다. 도면이 없으면 `ProjectCover.jsx`에서 `slug`로 연결한 심볼을 표시합니다. 별도 심볼이 없는 프로젝트는 `cover: { icon: 'database', subtitle: '관련 기술·기능' }`을 지정할 수 있습니다.
 - `images`: 없으면 `[]`로 지정합니다. 여러 장을 넣으면 반응형 갤러리로 표시됩니다.
 - `video`: YouTube 영상을 상세 페이지에서 바로 재생하려면 `youtubeId`와 `title`을 지정합니다. 영상이 없으면 생략합니다.
 

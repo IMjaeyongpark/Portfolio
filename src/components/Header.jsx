@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { navigation, portfolio } from '../data/portfolio'
 import Icon from './Icon'
+import { navigateSection } from '../sectionNavigation'
 
 export default function Header() {
   const isHomePage = window.location.pathname === '/'
@@ -10,11 +11,6 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef(null)
   const headerRef = useRef(null)
-  const navigationRef = useRef(null)
-  const scrollTargetRef = useRef(null)
-  const scrollUnlockTimerRef = useRef(null)
-  const [indicator, setIndicator] = useState(null)
-  const [keyboardNavigation, setKeyboardNavigation] = useState(false)
 
   useLayoutEffect(() => {
     if (!isHomePage || !window.location.hash) return undefined
@@ -41,54 +37,10 @@ export default function Header() {
     }
   }, [isHomePage])
 
-  const handleNavigation = (event, item) => {
-    // Keep modified clicks available for opening a section in another tab.
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-    setKeyboardNavigation(event.detail === 0)
+  const handleNavigation = (event) => {
     setMenuOpen(false)
-    if (!isHomePage) return
-
-    const target = document.querySelector(item.href)
-    if (!target) return
-
-    event.preventDefault()
-    scrollTargetRef.current = item.href
-    setActiveHref(item.href)
-    window.history.replaceState(null, '', item.href)
-
-    if (scrollUnlockTimerRef.current) window.clearTimeout(scrollUnlockTimerRef.current)
-
-    const behavior = event.detail === 0 || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-    if (item.href === '#top') {
-      window.scrollTo({ top: 0, behavior })
-    } else {
-      target.scrollIntoView({ behavior, block: 'start' })
-    }
-    if (event.detail === 0) {
-      target.setAttribute('tabindex', '-1')
-      target.focus({ preventScroll: true })
-    }
-
-    scrollUnlockTimerRef.current = window.setTimeout(() => {
-      scrollTargetRef.current = null
-    }, 1200)
+    navigateSection(event)
   }
-
-  useLayoutEffect(() => {
-    const nav = navigationRef.current
-    const updateIndicator = () => {
-      const activeLink = nav?.querySelector('[aria-current="page"]')
-      if (!activeLink || !nav.offsetWidth) return
-      setIndicator({ left: activeLink.offsetLeft + 12, top: activeLink.offsetTop + activeLink.offsetHeight - 2, width: activeLink.offsetWidth - 24 })
-    }
-    updateIndicator()
-    const observer = new ResizeObserver(updateIndicator)
-    if (nav) {
-      observer.observe(nav)
-      nav.querySelectorAll('a').forEach((link) => observer.observe(link))
-    }
-    return () => observer.disconnect()
-  }, [activeHref, menuOpen])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -118,18 +70,8 @@ export default function Header() {
   useEffect(() => {
     if (!isHomePage) return undefined
 
+    let marker = 0
     const updateActiveSection = () => {
-      if (scrollTargetRef.current) {
-        const target = document.querySelector(scrollTargetRef.current)
-        const arrived = scrollTargetRef.current === '#top'
-          ? window.scrollY < 4
-          : target && Math.abs(target.getBoundingClientRect().top - 64) < 8
-
-        if (!arrived) return
-        scrollTargetRef.current = null
-        if (scrollUnlockTimerRef.current) window.clearTimeout(scrollUnlockTimerRef.current)
-      }
-
       const lastItem = navigation.at(-1)
       const lastSection = document.querySelector(lastItem.href)
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
@@ -137,7 +79,7 @@ export default function Header() {
         ? lastItem
         : [...navigation].reverse().find((item) => {
         const section = document.querySelector(item.href)
-        return section && section.getBoundingClientRect().top <= 120
+        return section && section.getBoundingClientRect().top <= marker
       })
 
       setActiveHref(activeItem?.href ?? '#top')
@@ -146,42 +88,35 @@ export default function Header() {
     let observer
     const observeSections = () => {
       observer?.disconnect()
-      // A band below the fixed header tracks even very tall sections.
-      observer = new IntersectionObserver(updateActiveSection, { rootMargin: `-64px 0px -${Math.max(0, window.innerHeight - 120)}px 0px`, threshold: 0 })
+      const offset = parseFloat(getComputedStyle(document.getElementById('top')).scrollMarginTop)
+      marker = offset + Math.round((window.innerHeight - offset) * .32)
+      observer = new IntersectionObserver(updateActiveSection, {
+        rootMargin: `-${offset}px 0px -${window.innerHeight - marker}px 0px`,
+      })
       document.querySelectorAll('main > section').forEach((section) => observer.observe(section))
-      updateActiveSection()
-    }
-    const unlock = () => {
-      scrollTargetRef.current = null
       updateActiveSection()
     }
     observeSections()
     window.addEventListener('resize', observeSections)
-    window.addEventListener('scrollend', unlock)
-    window.addEventListener('wheel', unlock, { passive: true })
-    window.addEventListener('touchstart', unlock, { passive: true })
-
+    window.addEventListener('scrollend', updateActiveSection)
     return () => {
       observer?.disconnect()
       window.removeEventListener('resize', observeSections)
-      window.removeEventListener('scrollend', unlock)
-      window.removeEventListener('wheel', unlock)
-      window.removeEventListener('touchstart', unlock)
-      if (scrollUnlockTimerRef.current) window.clearTimeout(scrollUnlockTimerRef.current)
+      window.removeEventListener('scrollend', updateActiveSection)
     }
   }, [isHomePage])
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-40 border-b border-line bg-white">
-      <div className="page-container flex h-16 items-center justify-between">
-        <a href={isHomePage ? '#top' : '/#top'} onClick={(event) => handleNavigation(event, { href: '#top' })} className="focus-ring flex min-h-11 items-center text-sm font-bold tracking-[0.04em] text-ink sm:text-base">
-          {portfolio.brand}<span className="text-lime">.</span>
+    <header ref={headerRef} className="site-header fixed z-40">
+      <div className="flex h-16 items-center justify-between gap-3 px-5 sm:px-8 lg:h-auto lg:px-0">
+        <a href={isHomePage ? '#top' : '/#top'} onClick={handleNavigation} className="focus-ring flex min-h-11 items-center text-[15px] font-extrabold tracking-[0.025em] text-ink sm:text-[17px] lg:hidden">
+          <span className="brand-mark" aria-hidden="true" />
+          {portfolio.brand}
         </a>
-        <button ref={menuButton} type="button" aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'} onClick={() => setMenuOpen(!menuOpen)} className="focus-ring pressable flex size-11 items-center justify-center rounded-xl bg-surface text-ink md:hidden">
+        <button ref={menuButton} type="button" aria-expanded={menuOpen} aria-controls="main-navigation" aria-label={menuOpen ? '메뉴 닫기' : '메뉴 열기'} onClick={() => setMenuOpen(!menuOpen)} className="focus-ring pressable order-last -mr-2 flex size-11 items-center justify-center rounded-xl text-ink md:hidden">
           <Icon name={menuOpen ? 'close' : 'menu'} size={20} />
         </button>
-        <nav ref={navigationRef} id="main-navigation" aria-label="주요 메뉴" className={`${menuOpen ? 'flex' : 'hidden'} ${keyboardNavigation ? 'nav-no-motion' : ''} absolute inset-x-0 top-16 flex-col gap-1 border-b border-line bg-white p-4 md:relative md:inset-auto md:flex md:flex-row md:items-center md:gap-1 md:border-0 md:p-0`}>
-          {indicator && <span aria-hidden="true" className="nav-indicator pointer-events-none absolute top-0 left-0 z-20 hidden h-0.5 w-px bg-accent md:block" style={{ transform: `translate(${indicator.left}px, ${indicator.top}px) scaleX(${indicator.width})` }} />}
+        <nav id="main-navigation" aria-label="주요 메뉴" className={`main-navigation ${menuOpen ? 'flex' : 'hidden'} md:flex`}>
           {navigation.map((item) => {
             const isActive = activeHref === item.href || (!isHomePage && (item.paths ?? [`/${item.href.slice(1)}/`]).some((path) => window.location.pathname.startsWith(path)))
 
@@ -189,15 +124,20 @@ export default function Header() {
               <a
                 key={item.href}
                 href={isHomePage ? item.href : `/${item.href}`}
-                onClick={(event) => handleNavigation(event, item)}
+                onClick={handleNavigation}
                 aria-current={isActive ? 'page' : undefined}
-                className={`focus-ring nav-link relative z-10 flex min-h-11 items-center rounded-md px-3 py-3 text-sm font-normal ${isActive ? 'bg-accent-soft text-accent' : 'text-muted hover:text-ink'}`}
+                className="focus-ring menu-item"
               >
-                {item.label}
+                <span>{item.label}</span>
               </a>
             )
           })}
         </nav>
+        {portfolio.github && (
+          <a href={portfolio.github} target="_blank" rel="noreferrer" className="text-link focus-ring pressable ml-auto font-semibold text-ink md:ml-0 lg:hidden">
+            GitHub <Icon name="diagonal" size={17} /><span className="sr-only"> (새 탭에서 열기)</span>
+          </a>
+        )}
       </div>
     </header>
   )

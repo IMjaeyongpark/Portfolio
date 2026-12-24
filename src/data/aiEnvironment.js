@@ -1,8 +1,6 @@
 export const aiEnvironment = {
-  eyebrow: 'AI Work Environment',
-  title: 'AI 작업 환경',
-  headline: '작업 규칙부터 검증까지,\n재사용하는 AI 개발 환경',
-  description: '프로젝트 지침·스킬·읽기 전용 에이전트·MCP 설정을 정리한 개인 Codex CLI 템플릿입니다. 작업 규모에 맞는 구현·검증 절차를 재사용합니다.',
+  headline: '작업 규모에 맞춰 선택하는\nCodex 개발 절차',
+  description: 'Codex CLI에서 사용할 지침과 스킬, 읽기 전용 에이전트와 MCP 설정을 하나의 템플릿으로 구성했습니다. 작은 수정과 대규모 변경에 각각 필요한 테스트와 리뷰 범위를 정했습니다.',
   detailsLabel: '템플릿 구성과 작업 절차',
   name: 'Codex ECC Template',
   github: 'https://github.com/IMjaeyongpark/codex-ecc-template',

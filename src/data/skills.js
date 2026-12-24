@@ -1,9 +1,47 @@
 export const skillGroups = [
-  { category: 'Backend', skills: ['Java', 'Spring Boot', 'Spring', 'Spring Batch', 'Python', 'Flask'] },
-  { category: 'Data / Database', skills: ['PostgreSQL', 'MariaDB', 'MongoDB Atlas', 'Apache NiFi'] },
-  { category: 'DevOps', skills: ['Docker', 'Kubernetes', 'Jenkins', 'Argo CD', 'Helm', 'Nexus'] },
-  { category: 'Infra / IaC', skills: ['Terraform', 'Ansible', 'Packer', 'Hyper-V', 'PowerShell'] },
-  { category: 'Server / Network', skills: ['Nginx', 'Linux', 'Rocky Linux', 'NFS'] },
-  { category: 'Cloud', skills: ['GCP', 'KT Cloud', 'AWS EC2'] },
-  { category: 'Collaboration / Tools', skills: ['Git', 'GitHub', 'Figma', 'Notion'] },
+  {
+    category: 'Backend', icon: 'backend', tone: 'blue',
+    skills: ['Java', 'Spring Boot', 'Spring', 'Spring Batch', 'Python', 'Flask'],
+    related: ['NestJS', 'JSP', 'SSE', 'JWT', 'WebClient'],
+  },
+  {
+    category: 'Data / Database', icon: 'database', tone: 'blue',
+    skills: ['PostgreSQL', 'MariaDB', 'Neo4j', 'MongoDB Atlas', 'Apache NiFi'],
+  },
+  {
+    category: 'DevOps', icon: 'devops', tone: 'indigo',
+    skills: ['Docker', 'Kubernetes', 'Jenkins', 'Argo CD', 'Helm', 'Nexus'],
+    related: ['Prometheus', 'Grafana', 'GitHub Actions', 'AWS CodeDeploy'],
+  },
+  {
+    category: 'Infra / IaC', icon: 'iac', tone: 'indigo',
+    skills: ['Terraform', 'Ansible', 'Packer', 'Hyper-V', 'PowerShell'],
+    related: ['IaC'],
+  },
+  {
+    category: 'Server / Network', icon: 'server', tone: 'slate',
+    skills: ['Nginx', 'Linux', 'RHEL', 'Rocky Linux', 'NFS', 'SFTP'],
+    related: ['Paramiko'],
+  },
+  {
+    category: 'Cloud', icon: 'cloud', tone: 'indigo',
+    skills: ['GCP', 'KT Cloud', 'AWS EC2'],
+    related: ['AWS S3'],
+  },
+  {
+    category: 'Collaboration / Tools', icon: 'briefcase', tone: 'slate',
+    skills: ['Git', 'GitHub', 'Figma', 'Notion'],
+    related: ['GitHub App', 'Codex CLI', 'ECC', 'Skills', 'MCP'],
+  },
 ]
+
+// Related tags inherit the color without adding entries to Skills & Tools.
+const tones = new Map(skillGroups.flatMap(({ skills, related = [], tone }) =>
+  [...skills, ...related].map(name => [name.toLowerCase(), tone]),
+))
+
+export function skillTone(label) {
+  if (typeof label !== 'string') return
+  const name = label.trim().toLowerCase()
+  return tones.get(name) ?? tones.get(name.replace(/\s+v?\d+(?:\.\d+)*$/, ''))
+}

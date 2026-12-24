@@ -1,7 +1,7 @@
 import {
   ArrowRight, ExternalLink, GitFork, X, Menu, Mail, CodeXml, Database,
   GitBranch, Box, Server, Cloud, User, Calendar, MapPin, BriefcaseBusiness,
-  GraduationCap, BadgeCheck,
+  GraduationCap, BadgeCheck, ArrowUpRight, TrainFront, Zap, MessageSquareText,
 } from 'lucide-react'
 
 const icons = {
@@ -9,6 +9,7 @@ const icons = {
   mail: Mail, backend: CodeXml, database: Database, devops: GitBranch, iac: Box,
   server: Server, cloud: Cloud, user: User, calendar: Calendar, location: MapPin,
   briefcase: BriefcaseBusiness, education: GraduationCap, certificate: BadgeCheck,
+  diagonal: ArrowUpRight, train: TrainFront, power: Zap, chat: MessageSquareText,
 }
 
 export default function Icon({ name, size = 18, className = '' }) {

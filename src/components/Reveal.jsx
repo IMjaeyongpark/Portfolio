@@ -23,9 +23,12 @@ export default function Reveal({ children, className = '', delay = 0, animate = 
         return
       }
       // Use the observer's layout snapshot, not a synchronous read per component.
-      observer = new IntersectionObserver(([entry]) => {
-        if (entry.isIntersecting) show()
-        else if (!hasRevealedRef.current && entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight)) setState('pending')
+      observer = new IntersectionObserver(entries => {
+        // A hash jump can queue the initial off-screen and visible snapshots
+        // together. Once visible, a group must never return to pending.
+        if (entries.some(entry => entry.isIntersecting)) return show()
+        const entry = entries.at(-1)
+        if (!hasRevealedRef.current && entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight)) setState('pending')
       }, { threshold: 0, rootMargin: '0px 0px -24px' })
       observer.observe(element)
     }
