@@ -3,7 +3,7 @@ export const portfolio = {
   brand: 'PORTFOLIO',
   role: 'Backend Engineer · DevOps Experience',
   intro: '백엔드와 운영 경험을 바탕으로\n배포 환경과 반복 작업을 개선합니다',
-  supportingText: '실서비스의 Kubernetes 이전과 운영 문제 개선을 담당했습니다. 사내 3개 프로젝트에 IaC를 적용해 총 8개의 테스트 VM을 생성·관리하고 있으며, 개인 환경에서는 GitOps 배포 흐름을 구축했습니다.',
+  supportingText: '공공데이터포털을 통해 지하철 혼잡도와 발전소 데이터를 개방하는 두 사업에 참여했습니다. 실서비스를 Kubernetes로 옮기고 사내 테스트 VM 생성을 자동화했으며, 개인 프로젝트로 GitOps 배포 환경을 구축했습니다.',
   projectLinkLabel: '프로젝트 살펴보기',
   homeCaption: 'Development · Deployment · Operations',
   focusTitle: 'Experience in practice',
