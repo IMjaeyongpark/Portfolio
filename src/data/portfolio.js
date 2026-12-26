@@ -1,15 +1,15 @@
 export const portfolio = {
   name: '박재용',
   brand: 'PORTFOLIO',
-  role: 'Backend Engineer · DevOps Experience',
-  intro: '백엔드와 운영 경험을 바탕으로\n배포 환경과 반복 작업을 개선합니다',
-  supportingText: '공공데이터포털을 통해 지하철 혼잡도와 발전소 데이터를 개방하는 두 사업에 참여했습니다. 실서비스를 Kubernetes로 옮기고 사내 테스트 VM 생성을 자동화했으며, 개인 프로젝트로 GitOps 배포 환경을 구축했습니다.',
+  role: 'Backend Engineer · Infrastructure & DevOps',
+  intro: 'Linux 인프라를 구축하고\n서비스를 배포·운영합니다',
+  supportingText: '서울교통공사 사업에서 RHEL 기반 폐쇄망 서버를 재구축하고, 한국서부발전 사업에서는 Rocky\u00a0Linux 서버에 Open\u00a0API를 배포해 운영했습니다. 공간정보 서비스의 Kubernetes 이전과 사내 테스트 VM 생성 자동화도 맡았습니다.',
   projectLinkLabel: '프로젝트 살펴보기',
   homeCaption: 'Development · Deployment · Operations',
   focusTitle: 'Experience in practice',
   focusAreas: [
-    { type: '실무', title: '혼잡도 데이터 개방', icon: 'train', description: '지하철 실시간 데이터 수집과 Open\u00a0API 서비스 이관', href: '/projects/subway-data-open' },
-    { type: '실무', title: 'Kubernetes 이전', icon: 'cloud', description: 'Docker\u00a0Compose 서비스를 KT\u00a0Cloud Kubernetes·Helm으로 이전', href: '/mini-projects/gis-3d-building' },
+    { type: '실무', title: '지하철 혼잡도 데이터 개방', icon: 'train', description: '실시간 혼잡도 로그 수집과 기존 Open\u00a0API 이관', href: '/projects/subway-data-open' },
+    { type: '실무', title: 'Kubernetes 이전', icon: 'cloud', description: 'Docker\u00a0Compose 서비스를 KT\u00a0Cloud Kubernetes·Helm으로 이전', href: '/projects/gis-3d-building' },
     { type: '사내 테스트', title: '테스트 VM 자동화', icon: 'iac', description: '사내 3개 프로젝트에 IaC를 적용해 테스트 VM 8대 관리', href: '/projects/hyper-v-iac' },
     { type: '개인 프로젝트', title: 'GitOps 배포', icon: 'devops', description: 'Jenkins 빌드와 Nexus 이미지 저장을 Argo\u00a0CD 배포로 연결', href: '/projects/gitops-devops' },
   ],
@@ -28,7 +28,7 @@ export const navigation = [
 export const sections = {
   skills: {
     title: 'Skills & Tools',
-    description: '백엔드 개발부터 데이터 처리, 배포와 인프라 운영까지 사용한 기술입니다.',
+    description: 'Linux 서버 운영과 배포 자동화, 백엔드 개발과 데이터 처리에 사용한 기술입니다.',
   },
   projects: {
     title: 'Projects',
@@ -36,11 +36,11 @@ export const sections = {
   },
   'mini-projects': {
     title: 'Mini Projects',
-    description: '클라우드 이전과 대용량 파일 처리, 외부 API 연동을 다룬 프로젝트입니다.',
+    description: '대용량 파일 처리와 외부 API 연동을 다룬 프로젝트입니다.',
   },
   career: {
     title: 'Career',
-    description: '공공데이터와 공간정보 서비스의 개발·운영을 맡아온 과정입니다.',
+    description: '공공데이터와 공간정보 서비스의 개발·운영, 인프라 자동화와 사업 제안 경험입니다.',
   },
   'ai-environment': {
     title: 'AI Workspace',

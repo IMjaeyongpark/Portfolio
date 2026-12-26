@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import Chapter from './Chapter'
 import SectionHeading from './SectionHeading'
-import { careerItems } from '../data/career'
+import { academicHighlights, careerItems } from '../data/career'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import ProjectPeriod from './ProjectPeriod'
@@ -40,15 +40,23 @@ export default function Career() {
           {careerItems.map((career) => (
             <Reveal key={`${career.organization}-${career.period}`}>
               <article className="grid items-start gap-8 pt-8 lg:grid-cols-[minmax(15rem,31%)_1fr] lg:gap-12 xl:gap-16">
-                <Reveal animate className="career-profile">
-                  <div className="flex items-start gap-3">
-                    <span className="icon-surface"><Icon name="briefcase" size={18} /></span>
-                    <h3 className="pt-0.5 text-xl leading-7 font-bold tracking-[-0.025em] text-ink">{career.organization}</h3>
-                  </div>
-                  <p className="mt-2 text-sm font-semibold text-accent">{career.role}</p>
-                  <p className="mt-2 text-sm tabular-nums text-muted">{career.period}</p>
-                  <p className="mt-5 text-base leading-7 text-muted">{career.summary}</p>
-                </Reveal>
+                <div className="career-profile contents lg:block">
+                  <Reveal animate>
+                    <div className="flex items-start gap-3">
+                      <span className="icon-surface"><Icon name="briefcase" size={18} /></span>
+                      <h3 className="pt-0.5 text-xl leading-7 font-bold tracking-[-0.025em] text-ink">{career.organization}</h3>
+                    </div>
+                    <p className="mt-2 text-sm font-semibold text-accent">{career.role}</p>
+                    <p className="mt-2 text-sm tabular-nums text-muted">{career.period}</p>
+                    <p className="mt-5 text-base leading-7 text-muted">{career.summary}</p>
+                  </Reveal>
+                  {career.contribution && (
+                    <Reveal animate className="order-last border-t border-line pt-4 lg:mt-5">
+                      <h4 className="font-semibold text-ink">{career.contribution.title}</h4>
+                      <p className="mt-2 text-base leading-7 text-muted">{career.contribution.description}</p>
+                    </Reveal>
+                  )}
+                </div>
 
                 <ol className="career-timeline relative space-y-8 border-l border-line pl-6">
                   {career.experiences.map((experience) => (
@@ -70,6 +78,19 @@ export default function Career() {
             </Reveal>
           ))}
         </div>
+
+        {academicHighlights.length > 0 && (
+          <Reveal animate className="mt-10 border-t border-line pt-6">
+            <dl className="flex flex-wrap gap-x-12 gap-y-4">
+              {academicHighlights.map(({ label, text }) => (
+                <div key={label} className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <dt className="font-semibold text-ink">{label}</dt>
+                  <dd className="text-[15px] leading-6 text-muted">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        )}
       </div>
     </Chapter>
   )

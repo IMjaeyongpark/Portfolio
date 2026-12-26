@@ -18,11 +18,16 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement
+    const pageTransition = document.getElementById('page-transition').sheet
     const navigationKeys = new Set(['Tab', 'Enter', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'])
-    const keyboard = (event) => { if (navigationKeys.has(event.key)) root.dataset.input = 'keyboard' }
-    const pointer = () => {
-      if (root.dataset.input !== 'pointer') root.dataset.input = 'pointer'
+    const setInput = (mode) => {
+      if (root.dataset.input === mode) return
+      root.dataset.input = mode
+      // Keyboard navigation should not start a cross-document snapshot.
+      pageTransition.disabled = mode === 'keyboard'
     }
+    const keyboard = (event) => { if (navigationKeys.has(event.key)) setInput('keyboard') }
+    const pointer = () => setInput('pointer')
     document.addEventListener('keydown', keyboard, true)
     document.addEventListener('pointerdown', pointer, true)
     document.addEventListener('wheel', pointer, { capture: true, passive: true })
@@ -30,19 +35,18 @@ export default function App() {
       document.removeEventListener('keydown', keyboard, true)
       document.removeEventListener('pointerdown', pointer, true)
       document.removeEventListener('wheel', pointer, true)
+      pageTransition.disabled = false
       delete root.dataset.input
     }
   }, [])
 
   const [, type, slug] = window.location.pathname.split('/')
-  const isMiniProjectRoute = type === 'mini-projects'
-  const project = type === 'projects'
-    ? projects.find((item) => item.slug === slug) ?? miniProjects.find((item) => item.slug === slug)
-    : isMiniProjectRoute
-      ? miniProjects.find((item) => item.slug === slug)
-      : null
-  const isMiniProject = project && miniProjects.some((item) => item.slug === project.slug)
-  const isProjectRoute = type === 'projects' || isMiniProjectRoute
+  const isProjectRoute = type === 'projects' || type === 'mini-projects'
+  const project = isProjectRoute
+    ? projects.find((item) => type === 'projects' ? item.slug === slug : item.legacyPath === `/${type}/${slug}`)
+      ?? miniProjects.find((item) => item.slug === slug)
+    : null
+  const isMiniProject = miniProjects.includes(project)
 
   return (
     <div className="min-h-screen overflow-x-clip bg-white text-ink">

@@ -7,7 +7,11 @@ import hypervOptimized from '../assets/projects/hyperv-iac-architecture.webp'
 import streamingOptimized from '../assets/projects/streaming-partner-architecture.webp'
 import hypervThumbnail from '../assets/projects/hyperv-iac-architecture-thumbnail.webp'
 import streamingThumbnail from '../assets/projects/streaming-partner-architecture-thumbnail.webp'
+import gisBuildingArchitecture from '../assets/projects/gis-3d-building-kt-cloud-architecture.png'
+import gisOptimized from '../assets/projects/gis-3d-building-kt-cloud-architecture.webp'
 import { sortProjects } from './sortProjects'
+
+const gitopsSource = 'https://github.com/IMjaeyongpark/deploy-history-app/blob/1e209a073365e52a685dcfe9e6cbecf9373f71e0'
 
 const projectItems = [
   {
@@ -16,44 +20,48 @@ const projectItems = [
     experience: '실무',
     status: '사업 완료',
     title: '서울교통공사 지하철 실시간 혼잡도 데이터 개방 사업',
-    description: '공공데이터포털에 지하철 혼잡도 데이터를 제공하기 위해 폐쇄망에 실시간 수집 환경을 구축하고 기존 Open\u00a0API를 이관했습니다.',
-    outcome: '사용자 페이지와 관리자 페이지를 따로 구현했습니다. 관리자는 한 화면에서 공개 API와 NiFi 수집 플로우를 관리할 수 있습니다.',
+    description: '공공데이터포털에 혼잡도 데이터를 제공하기 위해 폐쇄망에 실시간 데이터 수집 파이프라인을 구축하고 기존 Open\u00a0API를 이관했습니다.',
+    outcome: '하루치 원천 로그 약 387만 행을 검증해 시간 정보 오류와 중복 기록 총 51,723건을 식별했습니다.',
     period: '2026.07 — 2026.12 (6개월)',
-    skills: ['Spring Boot', 'Apache NiFi 2.12.0', 'PostgreSQL 17.7', 'RHEL 9.8', 'Python', 'Paramiko', 'SFTP', 'Neo4j'],
+    skills: ['Spring Boot', 'Apache NiFi 2.12.0', 'PostgreSQL 17.7', 'RHEL 9.8', 'NiFi Registry', 'Python', 'Paramiko', 'SFTP', 'MariaDB', 'Neo4j', 'WebtoB', 'JEUS', 'Nginx', 'Thymeleaf'],
     purpose: '여러 시스템에서 수집한 실시간 혼잡도 데이터를 정제해 공공데이터포털에서 Open\u00a0API로 제공하는 사업입니다.',
     role: [
       '주요 역할 — 백엔드 개발, 데이터 수집·검증, 폐쇄망 인프라 구축 및 서비스 배포',
       '보조 역할 — 사용자·관리자 화면 개발, 시스템 설계서와 운영자 매뉴얼 작성 참여',
     ],
-    workflow: ['실시간 데이터 수집', '바이너리 파싱', 'DB 적재', 'Open API 제공'],
+    workflow: ['실시간 데이터 수집', '바이너리 파싱', 'DB 적재', 'Open\u00a0API 제공'],
     details: [
       {
-        title: '폐쇄망 서버 재구축과 서비스 배포',
-        text: '보안 취약점을 개선하기 위해 RHEL 8.5 서버에 RHEL 9.8을 새로 설치하고 PostgreSQL 17.7과 Neo4j를 구성했습니다. WebtoB·JEUS·Nginx 환경에 서비스를 배포하고 L4로 부하를 분산했습니다.',
+        title: '폐쇄망 서버 재구축과 DB 접근 제어',
+        text: '보안 취약점 개선을 위해 기존 RHEL 8.5 서버에 RHEL 9.8을 새로 설치했습니다. PostgreSQL 17.7과 Neo4j를 설치하고 데이터 저장 경로를 지정한 뒤, DB망에서 지정한 IP만 접속할 수 있도록 설정했습니다.',
+      },
+      {
+        title: '기존 L4 환경에 서비스 배포',
+        text: '기존 L4 부하 분산 환경에서 WebtoB·JEUS·Nginx를 사용해 서비스를 배포했습니다. 폐쇄망에서 시스템 간 HTTPS 통신이 가능하도록 내부 도메인을 매핑하고 네트워크 연결을 점검했습니다.',
       },
       {
         title: 'NiFi 분리와 운영 자동화',
-        text: 'DB 서버에서 NiFi와 NiFi Registry를 분리하고 기존 플로우를 NiFi 2.12.0으로 이관했습니다. systemd로 DB와 수집 서비스의 자동 기동을 설정하고, 플로우 버전 관리와 장애 시 롤백·데이터 재처리 절차를 마련했습니다.',
+        text: 'DB 서버에서 NiFi와 NiFi Registry를 분리하고 기존 플로우를 NiFi 2.12.0으로 이관했습니다. DB와 수집 서비스를 systemd에 등록해 자동으로 기동하도록 설정했습니다. NiFi Registry로 플로우 버전을 관리하고 장애 시 롤백과 데이터 재처리 절차를 마련했습니다.',
       },
       {
         title: '파일 오프셋을 이용한 증분 수집',
-        text: 'NFS 사용이 제한돼 Python과 Paramiko로 마지막 수집 위치부터 로그를 이어 읽는 방식을 설계하고 NiFi 스케줄에 연결했습니다. SFTP·SSH·UDP로 수집한 바이너리 데이터를 파싱했습니다.',
+        text: '보안 정책으로 NFS 사용이 제한돼 Python과 Paramiko로 SFTP 수집기를 구현했습니다. NiFi 스케줄에 맞춰 파일의 마지막 수집 위치부터 새로 추가된 내용만 읽도록 했습니다. SFTP와 UDP로 수집한 바이너리 데이터를 파싱해 DB에 적재했습니다.',
       },
       {
-        title: '원천 로그 검증과 개방 DB 이관',
-        text: '원천 로그 약 387만 행을 검증해 시간 정보 오류와 중복 기록 총 51,723건을 식별하고 중복 적재 방지 로직을 설계했습니다. PostgreSQL에 개방 DB를 설계하고 MariaDB의 데이터를 이관했습니다.',
+        title: '중복 적재 방지와 개방 DB 이관',
+        text: '원천 로그에서 확인한 중복 기록이 DB에 반복 적재되지 않도록 처리 로직을 설계했습니다. PostgreSQL에 개방 DB를 설계하고 기존 MariaDB 데이터를 이관했습니다.',
       },
       {
         title: '사용자·관리자 페이지 분리 구현',
-        text: 'Spring Boot와 Thymeleaf로 사용자 페이지와 관리자 페이지를 각각 구현했습니다. 관리자 페이지에는 공개 API 관리 기능을 만들고, NiFi REST API를 연동해 수집 플로우도 관리할 수 있도록 했습니다.',
+        text: 'Spring Boot와 Thymeleaf로 사용자·관리자 화면을 개발하는 데 참여했습니다. 관리자 페이지에 Open\u00a0API 관리 기능을 구현하고 NiFi REST API를 연동해 수집 플로우도 관리할 수 있도록 했습니다.',
       },
     ],
     troubleshooting: [
       {
-        title: '활성 서버 전환 후 SFTP 접속 실패',
-        problem: '두 SFTP 서버가 가상 IP(VIP) x.x.x.57을 공유하는 Active–Standby 구성에서 활성 서버가 58번에서 59번으로 바뀌면 연결에 실패했습니다.',
-        cause: '두 서버의 SSH 호스트 키가 서로 달랐습니다. 클라이언트의 known_hosts에는 해당 VIP에 58번 서버의 키만 등록돼 있었습니다.',
-        solution: '59번 서버의 SSH 호스트 공개 키를 별도로 받았습니다. 58번 서버의 키로 검증에 실패하면 미리 받은 59번 서버의 키로 다시 검증하도록 구현했습니다.',
+        title: 'SFTP 서버 전환 대응',
+        problem: '두 서버가 가상 IP(VIP)를 공유하는 Active–Standby 환경에서 활성 서버가 A에서 B로 바뀌면 SFTP 연결에 실패했습니다.',
+        cause: '두 서버의 SSH 호스트 키가 서로 달랐지만 클라이언트의 known_hosts에는 해당 VIP에 대해 서버 A의 키만 등록돼 있었습니다.',
+        solution: '서버 B의 SSH 호스트 공개 키를 미리 받아 두고, 서버 A의 키로 검증에 실패하면 서버 B의 키로 다시 검증하도록 수집기를 수정했습니다.',
       },
     ],
     github: '',
@@ -126,24 +134,29 @@ const projectItems = [
     slug: 'gitops-devops',
     experience: '개인 프로젝트',
     status: '개인 환경 구축 완료',
-    title: 'Kubernetes GitOps 배포 파이프라인 구축',
-    description: '소스 변경에 따라 Jenkins가 이미지를 빌드하고 배포 설정을 갱신하는 GitOps 환경을 구축했습니다.',
+    title: 'Kubernetes 기반 GitOps 배포 파이프라인 구축',
+    description: '코드 변경부터 배포까지 추적할 수 있도록 Jenkins에서 만든 이미지와 Argo CD 배포 설정을 Git 커밋 ID로 연결했습니다.',
     outcome: '공개 배포 설정에서 백엔드·프론트엔드 이미지 태그가 모두 소스 커밋 ID와 일치했습니다.',
     period: '2026.06 — 2026.08',
-    skills: ['GCP', 'Kubernetes', 'Jenkins', 'Nexus', 'Argo CD', 'Helm', 'Prometheus', 'Grafana', 'GitHub App'],
-    purpose: '배포한 이미지가 어느 소스 버전에서 만들어졌는지 Git 이력으로 추적하기 위한 개인 프로젝트입니다.',
+    skills: ['GCP', 'Kubernetes', 'Jenkins', 'Nexus', 'Argo CD', 'Helm', 'Docker', 'Rocky Linux', 'GitHub App', 'Prometheus', 'Grafana'],
+    purpose: '개인 환경에서 애플리케이션 소스와 배포 설정을 별도 저장소로 관리하고, 이미지 빌드부터 Kubernetes 동기화까지 자동화하는 흐름을 구축했습니다.',
     role: [
-      'CI 구축 — Jenkins·Nexus 기반 빌드·이미지 저장 파이프라인 구성',
+      'CI 구축 — GitHub App 연동, Jenkins 멀티브랜치 파이프라인 구성 및 Nexus 이미지 저장',
       '배포 자동화 — Helm·Argo CD 기반 GitOps 배포 흐름 구성',
-      '인프라 구성 — GCP VM 기반 Kubernetes 클러스터 구축',
+      '인프라 구성 — GCP의 Rocky Linux VM에 Kubernetes 컨트롤 플레인과 워커 노드 구성',
       '모니터링 구성 — Prometheus·Grafana Helm 설정 및 Argo CD 연동',
     ],
     workflow: ['애플리케이션 코드 변경', 'Jenkins 빌드·테스트', 'Nexus 이미지 저장', 'Helm 이미지 태그 갱신', 'Argo CD 동기화'],
     details: [
       {
-        title: '백엔드와 프론트엔드의 빌드 범위',
-        text: '애플리케이션과 배포 설정의 저장소를 분리했습니다. Jenkinsfile에 백엔드는 테스트를 포함한 Gradle 빌드(./gradlew clean build)를, 프론트엔드는 빌드(npm run build)만 실행하도록 설정했습니다.',
-        sources: ['jenkins'],
+        title: '브랜치별 빌드와 테스트 범위',
+        text: 'GitHub App을 Jenkins에 연동해 브랜치별로 Jenkinsfile을 읽는 멀티브랜치 파이프라인을 구성했습니다. 백엔드는 Gradle 빌드(./gradlew clean build) 과정에서 테스트를 실행하고, 프론트엔드는 빌드(npm run build)만 실행하도록 설정했습니다.',
+        sources: ['jenkins', 'multibranch'],
+      },
+      {
+        title: 'Docker 멀티스테이지 빌드',
+        text: '빌드 도구를 실행 이미지에 포함하지 않도록 단계를 나눴습니다. 백엔드는 JDK에서 만든 JAR 파일을 JRE 이미지에, 프론트엔드는 Node.js에서 빌드한 dist 폴더를 Nginx 이미지에 복사했습니다.',
+        sources: ['backend-dockerfile', 'frontend-dockerfile'],
       },
       {
         title: '소스 커밋과 이미지 태그 연결',
@@ -167,7 +180,7 @@ const projectItems = [
       },
     ],
     improvements: [
-      'GitOps 흐름 연결을 우선해 하나로 구성한 Jenkins 파이프라인은 향후 백엔드·프론트엔드의 변경·배포 주기에 맞춰 분리를 고려하고 있습니다.',
+      'GitOps 배포 흐름을 먼저 연결하기 위해 브랜치마다 백엔드와 프론트엔드를 함께 빌드하도록 구성했습니다. 향후 두 서비스의 배포 주기에 맞춰 파이프라인 분리를 고려하고 있습니다.',
       '프론트엔드 테스트 실행과 배포 실패·이전 이미지 복구 시나리오는 추가 검증 대상입니다.',
     ],
     evidenceNote: '검토한 커밋의 빌드·배포 설정입니다. 공개 values.yaml의 두 이미지 태그가 소스 커밋 1e209a0을 가리키는 것을 확인했습니다.',
@@ -179,11 +192,14 @@ const projectItems = [
       { title: '프론트엔드 잠금 버전', description: '공개 package-lock.json 기준 React 19.2.6 · TypeScript 5.9.3 · Vite 5.4.21입니다.' },
     ],
     evidence: [
-      { id: 'jenkins', shortLabel: 'Jenkinsfile', label: 'Jenkinsfile · 빌드 명령·이미지 저장·태그 갱신', url: 'https://github.com/IMjaeyongpark/deploy-history-app/blob/1e209a073365e52a685dcfe9e6cbecf9373f71e0/Jenkinsfile', description: '백엔드 Gradle 빌드와 프론트엔드 빌드 명령, Nexus·배포 저장소 연결' },
-      { id: 'gradle', supplemental: true, shortLabel: 'Gradle 테스트 설정', label: 'Gradle · 백엔드 JUnit Platform 설정', url: 'https://github.com/IMjaeyongpark/deploy-history-app/blob/1e209a073365e52a685dcfe9e6cbecf9373f71e0/backend/build.gradle.kts', description: '테스트 의존성과 Test 태스크 설정' },
-      { id: 'frontend', supplemental: true, shortLabel: '프론트엔드 스크립트', label: '프론트엔드 · build와 test 스크립트', url: 'https://github.com/IMjaeyongpark/deploy-history-app/blob/1e209a073365e52a685dcfe9e6cbecf9373f71e0/frontend/package.json', description: '빌드·테스트 명령과 의존성 선언' },
-      { id: 'frontend-lock', supplemental: true, label: '프론트엔드 · 의존성 잠금 버전', url: 'https://github.com/IMjaeyongpark/deploy-history-app/blob/1e209a073365e52a685dcfe9e6cbecf9373f71e0/frontend/package-lock.json', description: 'React 19.2.6 · TypeScript 5.9.3 · Vite 5.4.21' },
-      { id: 'gradle-wrapper', supplemental: true, label: 'Gradle Wrapper · 빌드 도구 버전', url: 'https://github.com/IMjaeyongpark/deploy-history-app/blob/1e209a073365e52a685dcfe9e6cbecf9373f71e0/backend/gradle/wrapper/gradle-wrapper.properties', description: 'Gradle 9.0.0 배포본 지정' },
+      { id: 'jenkins', shortLabel: 'Jenkinsfile', label: 'Jenkinsfile · 빌드 명령·이미지 저장·태그 갱신', url: `${gitopsSource}/Jenkinsfile#L21-L65`, description: '백엔드 Gradle 빌드와 프론트엔드 빌드 명령, Nexus·배포 저장소 연결' },
+      { id: 'multibranch', supplemental: true, shortLabel: '멀티브랜치 구성 안내', label: 'README · Jenkins 멀티브랜치 구성', url: `${gitopsSource}/README.md#L117-L123`, description: 'GitHub App과 Jenkins 작업 설정에 필요한 항목' },
+      { id: 'backend-dockerfile', supplemental: true, shortLabel: '백엔드 Dockerfile', label: '백엔드 Dockerfile · JDK 빌드와 JRE 실행', url: `${gitopsSource}/backend/Dockerfile#L2-L18`, description: 'Gradle로 생성한 JAR 파일을 실행 이미지에 복사하는 단계' },
+      { id: 'frontend-dockerfile', supplemental: true, shortLabel: '프론트엔드 Dockerfile', label: '프론트엔드 Dockerfile · Node.js 빌드와 Nginx 배포', url: `${gitopsSource}/frontend/Dockerfile#L2-L13`, description: '빌드한 정적 파일을 Nginx 이미지에 복사하는 단계' },
+      { id: 'gradle', supplemental: true, shortLabel: 'Gradle 테스트 설정', label: 'Gradle · 백엔드 JUnit Platform 설정', url: `${gitopsSource}/backend/build.gradle.kts`, description: '테스트 의존성과 Test 태스크 설정' },
+      { id: 'frontend', supplemental: true, shortLabel: '프론트엔드 스크립트', label: '프론트엔드 · build와 test 스크립트', url: `${gitopsSource}/frontend/package.json`, description: '빌드·테스트 명령과 의존성 선언' },
+      { id: 'frontend-lock', supplemental: true, label: '프론트엔드 · 의존성 잠금 버전', url: `${gitopsSource}/frontend/package-lock.json`, description: 'React 19.2.6 · TypeScript 5.9.3 · Vite 5.4.21' },
+      { id: 'gradle-wrapper', supplemental: true, label: 'Gradle Wrapper · 빌드 도구 버전', url: `${gitopsSource}/backend/gradle/wrapper/gradle-wrapper.properties`, description: 'Gradle 9.0.0 배포본 지정' },
       { id: 'tags', shortLabel: 'Helm 이미지 태그', label: 'Helm values · backendTag·frontendTag', url: 'https://github.com/IMjaeyongpark/deploy-history-manifest/blob/808878b1e6abf1e65cd5846bfecdc5580004eac5/helm/values.yaml', description: '두 이미지의 배포 버전을 커밋 ID로 연결한 설정' },
       { id: 'argocd', shortLabel: 'Argo CD Application', label: 'Argo CD · 추적 브랜치·경로·동기화 정책', url: 'https://github.com/IMjaeyongpark/deploy-history-manifest/blob/808878b1e6abf1e65cd5846bfecdc5580004eac5/argocd/application.yaml', description: 'main 브랜치, helm 경로와 automated 정책' },
       { id: 'backend-deployment', shortLabel: '백엔드 Deployment·Probe', label: '백엔드 Deployment · 이미지·Actuator Probe', url: 'https://github.com/IMjaeyongpark/deploy-history-manifest/blob/808878b1e6abf1e65cd5846bfecdc5580004eac5/helm/templates/backend-deployment.yaml', description: '이미지 태그 참조 및 readiness/liveness 경로 정의' },
@@ -214,11 +230,46 @@ const projectItems = [
     ],
   },
   {
+    slug: 'gis-3d-building',
+    legacyPath: '/mini-projects/gis-3d-building',
+    experience: '실무',
+    status: '이전·유지보수 담당 업무 완료',
+    title: 'GIS·3D 건물정보 서비스의 KT Cloud Kubernetes 이전',
+    description: '온프레미스에서 Docker Compose로 실행하던 서비스의 배포 설정을 분석해 서비스별 Helm 차트로 옮겼습니다.',
+    outcome: '담당 서비스를 KT Cloud Kubernetes에 배포하고 NestJS 백엔드에 건축물대장 관련 VWorld 데이터 3종을 연동했습니다.',
+    period: '2026.03 — 2026.05',
+    skills: ['Kubernetes', 'Helm', 'KT Cloud', 'Docker', 'Nginx', 'NestJS', 'VWorld API'],
+    purpose: '온프레미스 MSA 서비스를 KT Cloud Kubernetes 환경으로 이전하는 실무 프로젝트입니다.',
+    role: [
+      '배포 환경 전환 — Compose 구성 분석, Kubernetes 리소스·Helm 차트 작성 및 KT Cloud 배포',
+      '백엔드 유지보수 — NestJS 기능 수정 및 VWorld WFS 데이터 3종 프록시 연동',
+    ],
+    workflow: ['Compose 서비스 구성 분석', 'Kubernetes 리소스 전환', '서비스별 Helm 차트 작성', 'KT Cloud 배포'],
+    details: [
+      {
+        title: 'Docker Compose에서 Kubernetes로 전환',
+        text: 'Docker Compose에서 컨테이너 실행 방식과 서비스 간 연결을 분석했습니다. 담당 서비스의 실행 설정은 Deployment에, 내부 통신과 외부 요청 경로는 각각 Service와 Ingress에 정의했습니다. 서비스별로 배포 설정을 관리할 수 있도록 Helm 차트를 나눠 작성했습니다.',
+      },
+      {
+        title: '백엔드 유지보수와 외부 데이터 연동',
+        text: '기존 NestJS 구조를 분석해 필요한 기능을 수정하고 건축물대장 관련 VWorld WFS 데이터 3종을 백엔드 프록시로 연동했습니다.',
+      },
+    ],
+    troubleshooting: [],
+    github: '',
+    architecture: gisBuildingArchitecture,
+    architectureOptimized: gisOptimized,
+    architectureWidth: 977,
+    architectureHeight: 619,
+    architectureAlt: 'KT Cloud Kubernetes 기반 GIS·3D 건물정보 서비스 아키텍처',
+    images: [],
+  },
+  {
     slug: 'public-data-open-api',
-    cover: { icon: 'power', title: '발전소 데이터 개방 사업', subtitle: '온프레미스 배포 · API 연동' },
+    cover: { icon: 'power', subtitle: '온프레미스 배포 · API 연동' },
     experience: '실무',
     status: '구축 완료',
-    title: '발전소 데이터 개방 사업',
+    title: '한국서부발전 발전소 데이터 개방 사업',
     description: '공공데이터포털에 발전소 데이터를 제공하는 Open\u00a0API를 온프레미스에 배포하고 Nginx로 DMZ와 내부망 간 요청을 중계했습니다.',
     outcome: '사용자 페이지와 관리자 페이지를 따로 구현했습니다. 하자보수 과정에서는 조회 조건에 맞춰 인덱스와 테이블 파티션 구조를 재설계했습니다.',
     period: '2025.10 — 2025.12',
@@ -282,7 +333,7 @@ const projectItems = [
       },
     ],
     achievements: [
-      '결과물을 바탕으로 논문 3편을 작성했고, 교내외 공모전에서 대상을 포함해 총 10회 수상했습니다.',
+      '스트리밍 채팅 분석과 감정 분류를 주제로 졸업 논문을 포함해 논문 3편을 작성했습니다.',
     ],
     github: '',
     links: [

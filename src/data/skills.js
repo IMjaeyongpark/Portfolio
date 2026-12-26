@@ -1,12 +1,8 @@
 export const skillGroups = [
   {
-    category: 'Backend', icon: 'backend', tone: 'blue',
-    skills: ['Java', 'Spring Boot', 'Spring', 'Spring Batch', 'Python', 'Flask'],
-    related: ['NestJS', 'JSP', 'SSE', 'JWT', 'WebClient'],
-  },
-  {
-    category: 'Data / Database', icon: 'database', tone: 'blue',
-    skills: ['PostgreSQL', 'MariaDB', 'Neo4j', 'MongoDB Atlas', 'Apache NiFi'],
+    category: 'Server / Network', icon: 'server', tone: 'slate',
+    skills: ['Nginx', 'Linux', 'RHEL', 'Rocky Linux', 'NFS', 'SFTP'],
+    related: ['Paramiko', 'WebtoB', 'JEUS'],
   },
   {
     category: 'DevOps', icon: 'devops', tone: 'indigo',
@@ -19,14 +15,19 @@ export const skillGroups = [
     related: ['IaC'],
   },
   {
-    category: 'Server / Network', icon: 'server', tone: 'slate',
-    skills: ['Nginx', 'Linux', 'RHEL', 'Rocky Linux', 'NFS', 'SFTP'],
-    related: ['Paramiko'],
-  },
-  {
     category: 'Cloud', icon: 'cloud', tone: 'indigo',
     skills: ['GCP', 'KT Cloud', 'AWS EC2'],
     related: ['AWS S3'],
+  },
+  {
+    category: 'Backend', icon: 'backend', tone: 'blue',
+    skills: ['Java', 'Spring Boot', 'Spring', 'Spring Batch', 'Python', 'Flask'],
+    related: ['NestJS', 'JSP', 'Thymeleaf', 'SSE', 'JWT', 'WebClient'],
+  },
+  {
+    category: 'Data / Database', icon: 'database', tone: 'blue',
+    skills: ['PostgreSQL', 'MariaDB', 'Neo4j', 'MongoDB Atlas', 'Apache NiFi'],
+    related: ['NiFi Registry'],
   },
   {
     category: 'Collaboration / Tools', icon: 'briefcase', tone: 'slate',

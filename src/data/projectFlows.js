@@ -35,7 +35,7 @@ export const projectFlows = [
     nodes: [
       {
         label: 'Jenkins', source: 'jenkins',
-        text: 'Jenkins에 백엔드 Gradle 빌드·테스트와 프론트엔드 npm 빌드를 설정했습니다.',
+        text: 'Jenkins 멀티브랜치 파이프라인에서 백엔드는 빌드와 테스트를, 프론트엔드는 빌드만 수행하도록 설정했습니다.',
       },
       {
         label: 'Nexus', source: 'jenkins',
@@ -53,20 +53,20 @@ export const projectFlows = [
   },
   {
     slug: 'subway-data-open',
-    label: 'SFTP 이중화',
+    label: 'SFTP 서버 전환 대응',
     icon: 'server',
-    caption: '지하철 혼잡도 데이터 수집 서버 전환',
+    caption: '지하철 혼잡도 수집 중 SFTP 접속 실패',
     section: 'troubleshooting',
     layout: 'failover',
     initial: 0,
     nodes: [
       {
-        label: '58번 서버',
-        text: '가상 IP로 접속하면 처음에는 58번 서버가 응답했습니다. known_hosts에는 이 서버의 호스트 키만 등록돼 있었습니다.',
+        label: '서버 A',
+        text: '두 서버가 가상 IP(VIP)를 공유했지만, known_hosts에는 서버 A의 SSH 호스트 키만 등록돼 있었습니다.',
       },
       {
-        label: '59번 서버',
-        text: '59번으로 전환되면 기존 키 검증에 실패했습니다. 이때 미리 받은 59번 서버의 호스트 공개 키로 다시 검증하도록 구현했습니다.',
+        label: '서버 B',
+        text: '서버 B로 전환되면 호스트 키가 달라 검증에 실패했습니다. 이때 미리 받은 서버 B의 공개 키로 다시 검증하도록 구현했습니다.',
       },
     ],
   },

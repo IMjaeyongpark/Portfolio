@@ -35,8 +35,8 @@
   color: var(--color-muted);
   transition: color var(--motion-fast) ease;
 }
-@container (width < 23.5rem) {
-  .flow-switch button svg { display: none; }
+@container (width < 20rem) {
+  .project-map .flow-switch button { padding-inline: .35rem; }
 }
 .flow-stage {
   width: 100%;
@@ -147,6 +147,7 @@
   min-height: 2lh;
 }
 @container (width < 26rem) {
+  .flow-switch button svg { display: none; }
   .flow-caption p { min-height: 3lh; font-size: .875rem; }
   .flow-caption .text-link { font-size: .8125rem; }
 }

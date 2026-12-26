@@ -340,7 +340,7 @@ a { text-underline-offset: 4px; }
 .hero-layout { padding-block: clamp(3rem, 7svh, 5rem) 1.75rem; }
 .hero-layout > div { container-type: inline-size; }
 .hero-name { font-size: clamp(4rem, 7.1vw, 5.75rem); font-weight: 720; line-height: 1.1; }
-.hero-role { color: var(--color-accent); font-size: clamp(.9375rem, 1.25vw, 1.125rem); margin-top: .75rem; font-weight: 600; }
+.hero-role { color: var(--color-accent); font-size: clamp(.9375rem, 1.25vw, 1.125rem); margin-top: .75rem; font-weight: 600; text-wrap: balance; }
 .hero-copy { max-width: 28rem; letter-spacing: -.012em; }
 .hero-statement { margin-top: clamp(1.25rem, 3svh, 2rem); font-size: clamp(1.25rem, 2.1vw, 1.75rem); line-height: 1.42; letter-spacing: -.033em; }
 .hero-actions { column-gap: 1.5rem; margin-top: clamp(1.5rem, 3.8svh, 2.25rem); }

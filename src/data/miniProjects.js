@@ -1,42 +1,6 @@
-import gisBuildingArchitecture from '../assets/projects/gis-3d-building-kt-cloud-architecture.png'
-import gisOptimized from '../assets/projects/gis-3d-building-kt-cloud-architecture.webp'
 import { sortProjects } from './sortProjects'
 
 const miniProjectItems = [
-  {
-    slug: 'gis-3d-building',
-    experience: '실무',
-    status: '이전·유지보수 담당 업무 완료',
-    title: 'GIS·3D 건물정보 서비스 유지보수',
-    description: '온프레미스 서비스의 Docker Compose 설정을 Kubernetes 리소스와 Helm 차트로 전환했습니다.',
-    outcome: '담당 서비스를 KT Cloud Kubernetes에 배포하고 건축물대장 관련 VWorld 데이터 3종을 연동했습니다.',
-    period: '2026.03 — 2026.05',
-    skills: ['Kubernetes', 'Helm', 'KT Cloud', 'Docker', 'Nginx', 'NestJS', 'VWorld API'],
-    purpose: '온프레미스 MSA 서비스를 KT Cloud Kubernetes 환경으로 이전하는 실무 프로젝트입니다.',
-    role: [
-      '배포 환경 전환 — Compose 구성 분석, Kubernetes 리소스·Helm 차트 작성 및 KT Cloud 배포',
-      '백엔드 유지보수 — NestJS 기능 수정 및 VWorld WFS 데이터 3종 프록시 연동',
-    ],
-    workflow: ['Compose 서비스 구성 분석', 'Kubernetes 리소스 전환', '서비스별 Helm 차트 작성', 'KT Cloud 배포'],
-    details: [
-      {
-        title: '서비스별 배포 설정 전환',
-        text: 'Docker Compose에서 각 서비스의 실행 방식과 서비스 간 연결을 확인해 Kubernetes 리소스로 옮겼습니다. 서비스 단위로 배포 설정을 관리할 수 있도록 Helm 차트를 나눠 작성했습니다.',
-      },
-      {
-        title: '백엔드 유지보수와 외부 데이터 연동',
-        text: '기존 NestJS 구조를 분석해 필요한 기능을 수정하고 건축물대장 관련 VWorld WFS 데이터 3종을 백엔드 프록시로 연동했습니다.',
-      },
-    ],
-    troubleshooting: [],
-    github: '',
-    architecture: gisBuildingArchitecture,
-    architectureOptimized: gisOptimized,
-    architectureWidth: 977,
-    architectureHeight: 619,
-    architectureAlt: 'KT Cloud Kubernetes 기반 GIS·3D 건물정보 서비스 아키텍처',
-    images: [],
-  },
   {
     slug: 'national-park-databank',
     cover: { icon: 'server', title: '데이터 파일 제공', subtitle: 'CSV 분할 · 저장 공간 관리' },
@@ -44,12 +8,12 @@ const miniProjectItems = [
     status: '하자보수 담당 업무 완료',
     title: '국립공원 데이터뱅크 플랫폼 하자보수',
     description: 'Excel에서 열 수 있도록 대용량 CSV를 50만 건씩 나누고 ZIP 파일 하나로 제공했습니다.',
-    outcome: 'NFS로 공간을 확보하고 과거 파일을 압축·분리한 뒤 저장 디렉터리 사용률이 약 98%에서 20%로 낮아졌습니다.',
+    outcome: 'NFS로 공간을 추가 확보하고 과거 파일을 압축·분리해 기존 500GB 저장 공간의 사용률을 약 98%에서 약 20%로 낮췄습니다.',
     period: '2026.02 — 2026.08',
-    skills: ['Spring Batch', 'NFS', 'PostgreSQL', 'Spring', 'JSP'],
+    skills: ['Spring Boot', 'Spring Batch', 'NFS', 'PostgreSQL', 'JSP'],
     purpose: 'PostgreSQL 데이터를 Spring Batch로 정기 추출하고 사용자가 파일을 내려받는 플랫폼입니다.',
     role: [
-      '배치·웹 유지보수 — CSV 분할·ZIP 생성 및 Spring·JSP 조회·다운로드 기능 개선',
+      '배치·웹 유지보수 — CSV 분할·ZIP 생성 및 Spring Boot·JSP 기반 조회·다운로드 기능 개선',
       '서버 저장 공간 관리 — NFS 연결 및 과거 파일 정리',
     ],
     troubleshooting: [
@@ -61,9 +25,9 @@ const miniProjectItems = [
       },
       {
         title: '정기 파일 생성에 필요한 저장 공간 부족',
-        problem: '파일 저장 디렉터리 사용률이 약 98%에 도달해 정기 파일 생성에 필요한 공간이 부족해질 위험이 있었습니다.',
-        solution: '파일 생성·조회 흐름과 관련 테이블에서 최신 파일의 참조 방식을 확인했습니다. NFS로 공간을 확보하고 과거 파일을 압축·분리했습니다.',
-        result: '공간 확보와 파일 정리 후 기존 조회 기능을 확인했으며, 해당 디렉터리 사용률이 약 98%에서 20%로 낮아졌습니다.',
+        problem: '500GB 규모의 저장 공간을 약 98% 사용하고 있어 다음 배치에서 파일을 생성할 공간이 부족할 수 있었습니다.',
+        solution: '파일 생성·조회 흐름과 DB에서 파일을 참조하는 방식을 먼저 분석했습니다. NFS로 저장 공간을 추가 확보한 뒤 과거 파일을 압축해 분리 보관했습니다.',
+        result: '기존 저장 공간의 사용률이 약 20%로 낮아졌고, 파일 조회와 다운로드가 정상적으로 동작하는 것을 확인했습니다.',
       },
     ],
     github: '',
