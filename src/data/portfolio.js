@@ -14,9 +14,7 @@ export const portfolio = {
     { type: '개인 프로젝트', title: 'GitOps 배포', icon: 'devops', description: 'Jenkins 빌드와 Nexus 이미지 저장을 Argo\u00a0CD 배포로 연결', href: '/projects/gitops-devops' },
   ],
   github: 'https://github.com/IMjaeyongpark',
-  links: [
-    { label: 'Tech Blog', url: 'https://undergrounddev.tistory.com/1' },
-  ],
+  links: [],
 }
 
 export const navigation = [

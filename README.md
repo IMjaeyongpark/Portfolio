@@ -102,7 +102,7 @@ src/
 
 | 수정 내용 | 파일 |
 | --- | --- |
-| 상단 브랜드, Intro, 블로그·GitHub, 섹션 제목 및 소개 | `src/data/portfolio.js` |
+| 상단 브랜드, Intro, GitHub 및 추가 링크, 섹션 제목 및 소개 | `src/data/portfolio.js` |
 | 기술 카테고리와 기술 | `src/data/skills.js` |
 | 주요 프로젝트 | `src/data/projects.js` |
 | 홈 3D 구성도 | `src/data/projectFlows.js` |
