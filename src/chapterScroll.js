@@ -1,63 +1,73 @@
-import { createScrollMotion } from './scrollMotion'
+import { createScrollMotion } from './scrollMotion.js'
 
 const EPSILON = 1
-const READ_PAUSE = 360
-const LANDING_PAUSE = 220
+const GESTURE_GAP = 110
 
-// Only take over vertical wheel input at the edges of a chapter.
+// Mouse wheels turn one page at its boundary. Inside a long section the
+// browser owns the scroll, including touch, keyboard and scrollbar input.
 export function watchChapterScroll(getBounds) {
   const motion = createScrollMotion(top => window.scrollTo({ top, behavior: 'instant' }))
-  const nativeEnd = 'onscrollend' in document
-  let lastStop = window.scrollY
   let lastWheel = -Infinity
-  let direction = 0
-  let holdUntil = 0
+  let previous = 0
+  let target = 0
   let intent = 0
-  let timer
+  let coasting = false
+  let pressure = 0
 
   function interrupt() {
-    clearTimeout(timer)
     motion.cancel()
-    lastStop = window.scrollY
-    direction = 0
-    holdUntil = 0
+    previous = 0
     intent = 0
+    coasting = false
+    pressure = 0
   }
 
-  function moveTo(target, duration, pause) {
-    direction = Math.sign(target - window.scrollY)
+  function moveTo(top, speed) {
+    target = top
     intent = 0
-    motion.start(window.scrollY, target, duration, () => {
-      lastStop = window.scrollY
-      holdUntil = performance.now() + pause
-    })
-  }
-
-  function turn({ start, end }, forward) {
-    const target = forward ? end : start
-    const remaining = Math.abs(target - window.scrollY) / (end - start)
-    moveTo(target, 160 + 260 * remaining, LANDING_PAUSE)
+    coasting = true
+    pressure = 0
+    motion.start(window.scrollY, target, speed)
   }
 
   function onWheel(event) {
-    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) return
-    if (event.target.closest?.('.main-navigation') && window.matchMedia('(width < 48rem)').matches) return
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey) return
     if (Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
+    if (event.target.closest?.('.main-navigation') && window.matchMedia('(width < 48rem)').matches) return
+    if (!event.cancelable) return interrupt()
+
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1
     const delta = event.deltaY * unit
     const sign = Math.sign(delta)
+    const amount = Math.abs(delta)
     const now = performance.now()
-    if (sign !== direction) interrupt()
-    if (now - lastWheel > 100) intent = 0
+    const elapsed = now - lastWheel
+    const reversed = sign !== Math.sign(previous)
+    // A new swipe can begin before the tail of the old one has ended.
+    // A slow continuous trackpad push should not get stuck waiting for a
+    // pause. Count sustained movement only after landing, never a fading tail.
+    pressure = coasting && !motion.active && amount >= 3 && amount >= Math.abs(previous)
+      ? pressure + Math.min(amount, 8) : 0
+    const renewed = pressure >= 24 || (amount >= 10 && amount > Math.abs(previous) * 1.6)
+    const notch = amount >= 40 && delta === previous && elapsed > 30
+    const fresh = reversed || elapsed > GESTURE_GAP || renewed || notch
+    previous = delta
     lastWheel = now
-    direction = sign
+    if (fresh) intent = 0
 
-    // Momentum must not restart a turn or carry the last lines off screen.
-    // A deliberate reversal always takes effect immediately.
-    if (motion.active || now < holdUntil) {
+    if (motion.active && !reversed) {
+      if (!fresh || Math.abs(target - window.scrollY) > 6) {
+        event.preventDefault()
+        return
+      }
+      motion.cancel()
+      window.scrollTo({ top: target, behavior: 'instant' })
+    }
+    if (coasting && !fresh) {
       event.preventDefault()
       return
     }
+    coasting = false
 
     const y = window.scrollY
     const forward = delta > 0
@@ -65,66 +75,31 @@ export function watchChapterScroll(getBounds) {
     const gap = forward
       ? gaps.find(item => item.end > y + EPSILON)
       : gaps.findLast(item => item.start < y - EPSILON)
-    if (!gap) return
+    if (!gap) return interrupt()
 
     const edge = forward ? gap.start : gap.end
     const distance = (edge - y) * sign
-    if (distance > Math.abs(delta) + EPSILON) return
+    if (distance > amount + EPSILON) return interrupt()
     event.preventDefault()
     if (distance > EPSILON) {
-      // The gesture started inside a long chapter. Finish reading it first.
-      moveTo(edge, Math.min(280, 110 + distance * .6), READ_PAUSE)
+      // Preserve the last lines of a long chapter without a timed input lock.
+      moveTo(edge, delta * 1000 / Math.max(16, Math.min(60, elapsed)))
       return
     }
 
-    // Ignore tiny trackpad noise without exposing a sliver of the next page.
-    intent += Math.abs(delta)
-    if (intent >= 12 || distance < -EPSILON) turn(gap, forward)
-  }
-
-  // Touch, scrollbars and non-cancelable wheel events keep native movement.
-  // Resolve a partial turn on release, without another delay after scrollend.
-  function settle() {
-    if (motion.active) return
-    const y = window.scrollY
-    const from = lastStop
-    lastStop = y
-    if (document.documentElement.dataset.input === 'keyboard') return
-    const gaps = getBounds()
-    const gap = gaps.find(({ start, end }) => y > start + EPSILON && y < end - EPSILON)
-    if (!gap) {
-      // A native scroll can also land exactly on a chapter edge.
-      const landed = gaps.some(({ start, end }) => direction > 0
-        ? from < start - EPSILON && Math.abs(y - start) <= EPSILON
-        : from > end + EPSILON && Math.abs(y - end) <= EPSILON)
-      if (landed && performance.now() - lastWheel < 200) holdUntil = performance.now() + READ_PAUSE
-      return
+    // Reverse a turn from the current frame, even on a small opposing swipe.
+    intent += amount
+    if (intent >= 8 || distance < -EPSILON || motion.active) {
+      moveTo(forward ? gap.end : gap.start)
     }
-
-    const { start, end } = gap
-    const midpoint = (start + end) / 2
-    const threshold = Math.min(40, (end - start) * .05)
-    const forward = from < start - EPSILON || from > end + EPSILON || Math.abs(y - from) < 2
-      ? y > midpoint
-      : y > from ? y - start > threshold : end - y <= threshold
-    turn(gap, forward)
   }
 
-  function scheduleSettle() {
-    clearTimeout(timer)
-    if (!motion.active) timer = setTimeout(settle, 75)
-  }
-
-  const interrupts = ['touchstart', 'pointerdown', 'keydown', 'resize', 'hashchange']
+  const interrupts = ['touchstart', 'pointerdown', 'keydown', 'resize', 'hashchange', 'pagehide']
   interrupts.forEach(type => window.addEventListener(type, interrupt, { passive: true }))
   window.addEventListener('wheel', onWheel, { passive: false })
-  if (nativeEnd) document.addEventListener('scrollend', settle)
-  else window.addEventListener('scroll', scheduleSettle, { passive: true })
   return () => {
     interrupt()
     interrupts.forEach(type => window.removeEventListener(type, interrupt))
     window.removeEventListener('wheel', onWheel)
-    document.removeEventListener('scrollend', settle)
-    window.removeEventListener('scroll', scheduleSettle)
   }
 }

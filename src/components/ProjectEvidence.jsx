@@ -4,7 +4,7 @@ function EvidenceLinks({ sources }) {
   if (!sources.length) return null
 
   return (
-    <ul className="grid gap-x-6 sm:grid-cols-2">
+    <ul className="evidence-links grid gap-x-6">
       {sources.map((source) => (
         <li key={source.url} className="min-w-0">
           <a href={source.url} target="_blank" rel="noreferrer" className="focus-ring evidence-link block h-full border-b border-line py-4">
@@ -39,7 +39,7 @@ export default function ProjectEvidence({ project, sources }) {
         <details className="group mt-6 border-y border-line">
           <summary className="focus-ring flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
             {hasVersions && hasSupplemental ? '버전·보조 자료 보기' : hasVersions ? '버전 정보 보기' : '보조 자료 보기'}
-            <Icon name="arrow" size={18} className="shrink-0 rotate-90 group-open:-rotate-90" />
+            <Icon name="chevron" size={20} className="shrink-0 group-open:rotate-180" />
           </summary>
           <div className="pb-5 pt-2">
             <ScopeNotes items={project.versionInfo} />

@@ -23,9 +23,9 @@ export function ProjectSummary({ project, detailHref, skillLimit }) {
       </div>
       <div className={detail ? 'pt-4' : 'pt-3'}>
         {detail ? (
-          <h1 id="project-detail-title" className="max-w-4xl text-3xl leading-tight font-bold tracking-[-0.03em] text-ink sm:text-5xl">{project.title}</h1>
+          <h1 id="project-detail-title" className="max-w-4xl font-bold tracking-[-0.03em] text-ink">{project.title}</h1>
         ) : (
-          <h3 className="text-[1.375rem] leading-snug font-semibold tracking-[-0.025em] text-ink">
+          <h3 className="leading-snug font-bold tracking-[-0.025em] text-ink">
             <a href={detailHref} className="focus-ring after:absolute after:inset-0 after:z-10 after:rounded-xl" aria-label={`${project.title} 상세 페이지로 이동`}>
               {project.title}
             </a>

@@ -3,6 +3,7 @@ import Icon from './Icon'
 import Reveal from './Reveal'
 import { ProjectSummary, ProjectLinks } from './ProjectSummary'
 import ProjectImage from './ProjectImage'
+import DiagramViewer from './DiagramViewer'
 import ProjectEvidence from './ProjectEvidence'
 import ProjectNavigation from './ProjectNavigation'
 
@@ -10,7 +11,7 @@ function DetailSection({ id, title, children }) {
   return (
     <section id={id} className="detail-section border-t border-line py-8 lg:py-10">
       <Reveal animate className="grid gap-4 sm:grid-cols-[9rem_1fr] sm:gap-8 lg:grid-cols-[13rem_1fr]">
-        <h2 className="text-xl font-bold tracking-[-0.02em] text-ink">{title}</h2>
+        <h2 className="text-[1.375rem] leading-snug font-bold tracking-[-0.025em] text-ink">{title}</h2>
         <div className="detail-copy min-w-0 max-w-[70ch] break-keep text-base leading-8 text-muted [overflow-wrap:anywhere]">{children}</div>
       </Reveal>
     </section>
@@ -18,6 +19,7 @@ function DetailSection({ id, title, children }) {
 }
 
 export default function ProjectDetail({ project, backHref = '/#projects' }) {
+  const architectureAlt = project.architectureAlt || `${project.title} 아키텍처`
   const evidence = (project.evidence ?? []).filter((source) => source.available !== false)
   const hasEvidence = evidence.length > 0 || project.versionInfo?.length > 0
   const caseSections = [
@@ -81,7 +83,7 @@ export default function ProjectDetail({ project, backHref = '/#projects' }) {
               <section id="detail-architecture" className="detail-section border-t border-line py-8 lg:py-10" aria-labelledby="architecture-title">
                 <Reveal animate>
                   <div className="mb-4 flex items-center justify-between gap-4">
-                    <h2 id="architecture-title" className="text-xl font-bold tracking-[-0.02em] text-ink">
+                    <h2 id="architecture-title" className="text-[1.375rem] font-bold tracking-[-0.025em] text-ink">
                       {project.architecture ? '아키텍처' : '프로젝트 이미지'}
                     </h2>
                     {project.architecture && (
@@ -92,18 +94,25 @@ export default function ProjectDetail({ project, backHref = '/#projects' }) {
                   </div>
                   {project.architecture && (
                     <figure className="card overflow-hidden">
-                      <ProjectImage src={project.architecture} optimizedSrc={project.architectureOptimized}
-                        alt={project.architectureAlt || `${project.title} 아키텍처`} width={project.architectureWidth} height={project.architectureHeight} />
+                      <DiagramViewer src={project.architecture} alt={architectureAlt}>
+                        <ProjectImage src={project.architecture} optimizedSrc={project.architectureOptimized}
+                          alt={architectureAlt} width={project.architectureWidth} height={project.architectureHeight} />
+                      </DiagramViewer>
                     </figure>
                   )}
                   {project.images?.length > 0 && (
                     <div className="mt-5 grid gap-5 md:grid-cols-2">
-                      {project.images.map((image, index) => (
-                        <figure key={image.src} className={`card overflow-hidden ${project.images.length % 2 === 1 && index === 0 ? 'md:col-span-2' : ''}`}>
-                          <img src={image.src} alt={image.alt || `${project.title} 프로젝트 이미지 ${index + 1}`} width={image.width} height={image.height} className="h-auto w-full object-contain" loading="lazy" decoding="async" />
-                          {image.caption && <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">{image.caption}</figcaption>}
-                        </figure>
-                      ))}
+                      {project.images.map((image, index) => {
+                        const alt = image.alt || `${project.title} 프로젝트 이미지 ${index + 1}`
+                        return (
+                          <figure key={image.src} className={`card overflow-hidden ${project.images.length % 2 === 1 && index === 0 ? 'md:col-span-2' : ''}`}>
+                            <DiagramViewer src={image.src} alt={alt}>
+                              <img src={image.src} alt={alt} width={image.width} height={image.height} className="h-auto w-full object-contain" loading="lazy" decoding="async" />
+                            </DiagramViewer>
+                            {image.caption && <figcaption className="border-t border-line px-4 py-3 text-sm text-muted">{image.caption}</figcaption>}
+                          </figure>
+                        )
+                      })}
                     </div>
                   )}
                 </Reveal>
@@ -120,14 +129,14 @@ export default function ProjectDetail({ project, backHref = '/#projects' }) {
                   ))}
                 </ol>
               )}
-              <ul className="space-y-5">{project.details.map((item) => {
+              <ul className="space-y-7">{project.details.map((item) => {
                 const { title, text, sources = [] } = typeof item === 'string' ? { text: item } : item
                 const references = sources.map(id => evidence.find(source => source.id === id)).filter(Boolean)
                 return (
                   <li key={text} className="flex gap-3">
                     {!title && <span className="mt-3.5 size-1 shrink-0 rounded-full bg-accent" />}
                     <div className="min-w-0">
-                      {title && <h3 className="mb-1 text-lg font-bold tracking-[-0.02em] text-ink">{title}</h3>}
+                      {title && <h3 className="mb-1.5 text-lg font-semibold tracking-[-0.02em] text-ink">{title}</h3>}
                       <p>{text.split(/(파이프라인|Jenkinsfile)/g).map((part, index) =>
                         /^(파이프라인|Jenkinsfile)$/.test(part) ? <strong key={index} className="font-semibold text-ink">{part}</strong> : part
                       )}</p>

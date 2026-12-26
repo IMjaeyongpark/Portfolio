@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { navigation, portfolio } from '../data/portfolio'
 import Icon from './Icon'
-import { navigateSection } from '../sectionNavigation'
+import { alignInitialAnchor, navigateSection } from '../sectionNavigation'
 
 export default function Header() {
   const isHomePage = window.location.pathname === '/'
   const initialHash = window.location.hash
-  const initialActiveHref = navigation.some((item) => item.href === initialHash) ? initialHash : '#top'
+  const initialActiveHref = initialHash === '#mini-projects' ? '#projects'
+    : navigation.some((item) => item.href === initialHash) ? initialHash : '#top'
   const [activeHref, setActiveHref] = useState(isHomePage ? initialActiveHref : null)
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButton = useRef(null)
@@ -15,26 +16,7 @@ export default function Header() {
   useLayoutEffect(() => {
     if (!isHomePage || !window.location.hash) return undefined
 
-    const hash = window.location.hash
-    const target = document.querySelector(hash)
-    if (!target) return undefined
-
-    let scrollFrame
-    const renderFrame = window.requestAnimationFrame(() => {
-      scrollFrame = window.requestAnimationFrame(() => {
-        if (hash === '#top') {
-          window.scrollTo({ top: 0, behavior: 'instant' })
-        } else {
-          target.scrollIntoView({ behavior: 'instant', block: 'start' })
-        }
-        setActiveHref(navigation.some((item) => item.href === hash) ? hash : '#projects')
-      })
-    })
-
-    return () => {
-      window.cancelAnimationFrame(renderFrame)
-      if (scrollFrame) window.cancelAnimationFrame(scrollFrame)
-    }
+    return alignInitialAnchor(document.getElementById(window.location.hash.slice(1)))
   }, [isHomePage])
 
   const handleNavigation = (event) => {
@@ -89,7 +71,7 @@ export default function Header() {
     const observeSections = () => {
       observer?.disconnect()
       const offset = parseFloat(getComputedStyle(document.getElementById('top')).scrollMarginTop)
-      marker = offset + Math.round((window.innerHeight - offset) * .32)
+      marker = offset + Math.round((window.innerHeight - offset) * .42)
       observer = new IntersectionObserver(updateActiveSection, {
         rootMargin: `-${offset}px 0px -${window.innerHeight - marker}px 0px`,
       })

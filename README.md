@@ -49,11 +49,12 @@ npm run dev
 
 ```bash
 npm run lint
+npm test
 npm run build
 npm run preview
 ```
 
-프로덕션 빌드 결과는 `dist/`에 생성됩니다.
+`npm test`는 화면 주사율에 따른 스크롤 위치, 방향 전환, 섹션 경계에서의 휠 입력 처리를 검사합니다. 프로덕션 빌드 결과는 `dist/`에 생성됩니다.
 
 ## 프로젝트 구조
 
@@ -79,6 +80,7 @@ src/
 │   ├── ProjectDetail.jsx  # 주요·미니 프로젝트 공통 상세 페이지
 │   ├── ProjectNavigation.jsx # 상세 목차와 현재 위치
 │   ├── ProjectImage.jsx   # 최적화 이미지·원본 대체 로딩
+│   ├── DiagramViewer.jsx  # 아키텍처·갤러리 확대 보기
 │   ├── Reveal.jsx
 │   ├── Icon.jsx
 │   └── Footer.jsx
@@ -227,9 +229,11 @@ import pipelineImage from '../assets/projects/pipeline.png'
 - `versionInfo`: `{ title, description }` 목록입니다. 확인한 버전 정보이며 기본적으로 접어서 표시합니다. 보조 증빙 링크는 `supplemental: true`로 지정합니다.
 - `achievements`: 논문·수상 등 구현 내용과 구분할 성과를 문자열 배열로 작성합니다. 생략하거나 `[]`로 지정하면 ‘성과’ 영역이 숨겨집니다.
 - `architecture`: 없으면 `''`로 지정합니다.
-- 카드 표지는 `architecture`에 등록한 도면을 우선 표시합니다. WebP 파일이 있으면 `architectureThumbnail`, `architectureOptimized` 순으로 사용하며, 상세 페이지에서 원본을 열 수 있습니다. 도면이 없으면 `ProjectCover.jsx`에서 `slug`로 연결한 심볼을 표시합니다. 별도 심볼이 없는 프로젝트는 `cover: { icon: 'database', subtitle: '관련 기술·기능' }`을 지정할 수 있습니다.
+- 카드 표지는 `architecture`에 등록한 도면을 우선 표시합니다. WebP 파일이 있으면 `architectureThumbnail`, `architectureOptimized` 순으로 사용하며, 상세 페이지에서 원본을 열 수 있습니다. 도면이 없으면 `ProjectCover.jsx`에서 `slug`에 연결한 일러스트를 표시합니다. 별도 일러스트가 없는 프로젝트는 `cover: { icon: 'database', subtitle: '관련 기술·기능' }`을 지정할 수 있습니다.
 - `images`: 없으면 `[]`로 지정합니다. 여러 장을 넣으면 반응형 갤러리로 표시됩니다.
 - `video`: YouTube 영상을 상세 페이지에서 바로 재생하려면 `youtubeId`와 `title`을 지정합니다. 영상이 없으면 생략합니다.
+
+상세 페이지에서 아키텍처나 갤러리 이미지를 누르면 원본을 확대해서 볼 수 있습니다. `+`와 `-`로 배율을 조절하고 `0`으로 화면에 맞춥니다. `Esc`를 누르면 닫힙니다.
 
 이미지는 외부 URL에 직접 연결하기보다 `src/assets/projects/`에 저장한 뒤 import하는 방식을 권장합니다. 현재 아키텍처·파이프라인 이미지도 해당 디렉터리에서 import합니다.
 

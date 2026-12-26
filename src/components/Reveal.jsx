@@ -29,7 +29,7 @@ export default function Reveal({ children, className = '', delay = 0, animate = 
         if (entries.some(entry => entry.isIntersecting)) return show()
         const entry = entries.at(-1)
         if (!hasRevealedRef.current && entry.boundingClientRect.top >= (entry.rootBounds?.bottom ?? window.innerHeight)) setState('pending')
-      }, { threshold: 0, rootMargin: '0px 0px -24px' })
+      }, { threshold: 0, rootMargin: '0px 0px 36px' })
       observer.observe(element)
     }
     configure()

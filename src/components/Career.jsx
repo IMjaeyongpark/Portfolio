@@ -12,11 +12,21 @@ export default function Career() {
   useLayoutEffect(() => {
     const element = heading.current
     // Keep the company aligned with the first entry even if the intro wraps.
-    const observer = new ResizeObserver(() => {
+    const profiles = element.parentElement.querySelectorAll('.career-profile')
+    const measure = () => {
       element.parentElement.style.setProperty('--career-heading', `${element.offsetHeight}px`)
-    })
+      profiles.forEach(profile => {
+        profile.toggleAttribute('data-pinned', element.offsetHeight + profile.offsetHeight + 64 <= window.innerHeight)
+      })
+    }
+    const observer = new ResizeObserver(measure)
     observer.observe(element)
-    return () => observer.disconnect()
+    profiles.forEach(profile => observer.observe(profile))
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
   }, [])
 
   return (
@@ -29,7 +39,7 @@ export default function Career() {
         <div className="space-y-6">
           {careerItems.map((career) => (
             <Reveal key={`${career.organization}-${career.period}`}>
-              <article className="grid gap-8 pt-8 lg:grid-cols-[minmax(15rem,26%)_1fr] lg:gap-12 xl:gap-16">
+              <article className="grid items-start gap-8 pt-8 lg:grid-cols-[minmax(15rem,31%)_1fr] lg:gap-12 xl:gap-16">
                 <Reveal animate className="career-profile">
                   <div className="flex items-start gap-3">
                     <span className="icon-surface"><Icon name="briefcase" size={18} /></span>
@@ -45,7 +55,7 @@ export default function Career() {
                     <li key={`${experience.title}-${experience.period}`} className="relative">
                       <span className="absolute top-1.5 -left-[1.78rem] size-2.5 rounded-full border-2 border-surface bg-primary ring-1 ring-accent/50" />
                       <Reveal animate>
-                        <div className="text-sm font-medium"><ProjectPeriod period={experience.period} maintenancePeriod={experience.maintenancePeriod} /></div>
+                        <div className="text-sm font-medium tabular-nums"><ProjectPeriod period={experience.period} maintenancePeriod={experience.maintenancePeriod} /></div>
                         <h4 className="mt-1.5 text-lg font-bold tracking-[-0.02em] text-ink">
                           <a href={experience.href} className="focus-ring hover:text-accent">
                             {experience.title}<Icon name="diagonal" size={17} className="ml-1 inline-block text-accent" />

@@ -1,8 +1,25 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { alignInitialAnchor, isNavigating, navigateSection } from '../sectionNavigation'
 
 export default function ProjectNavigation({ sections }) {
   const navRef = useRef(null)
   const [activeId, setActiveId] = useState(null)
+
+  useLayoutEffect(() => {
+    const nav = navRef.current
+    const active = nav.querySelector('[aria-current]')
+    if (!active) return
+    const position = () => {
+      nav.toggleAttribute('data-single-row', nav.firstElementChild.offsetHeight === active.offsetHeight)
+      nav.style.setProperty('--tab-left', active.offsetLeft + 'px')
+      nav.style.setProperty('--tab-width', active.offsetWidth)
+    }
+    const observer = new ResizeObserver(position)
+    observer.observe(nav)
+    observer.observe(active)
+    position()
+    return () => observer.disconnect()
+  }, [activeId])
 
   useLayoutEffect(() => {
     const nav = navRef.current
@@ -13,6 +30,7 @@ export default function ProjectNavigation({ sections }) {
 
     function update() {
       frame = null
+      if (isNavigating()) return
       const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
       // A short page can have multiple anchors at the same final scroll
       // position. Keep the requested heading selected while it is in view.
@@ -40,18 +58,7 @@ export default function ProjectNavigation({ sections }) {
 
     measure()
     const linked = targets.find(target => target.id === window.location.hash.slice(1))
-    let disposed = false
-    if (linked) {
-      linked.scrollIntoView({ behavior: 'instant' })
-      // Korean font subsets can change the line count above a deep link.
-      // Only correct the initial landing while the reader is still there.
-      const landing = window.scrollY
-      document.fonts.ready.then(() => {
-        if (disposed || Math.abs(window.scrollY - landing) > 1 || window.location.hash !== `#${linked.id}`) return
-        measure()
-        linked.scrollIntoView({ behavior: 'instant' })
-      })
-    }
+    const clearAnchor = alignInitialAnchor(linked)
     const observer = new ResizeObserver(measure)
     observer.observe(nav)
     observer.observe(article)
@@ -59,7 +66,7 @@ export default function ProjectNavigation({ sections }) {
     window.addEventListener('hashchange', onScroll)
     window.addEventListener('resize', measure)
     return () => {
-      disposed = true
+      clearAnchor?.()
       cancelAnimationFrame(frame)
       observer.disconnect()
       window.removeEventListener('scroll', onScroll)
@@ -73,7 +80,12 @@ export default function ProjectNavigation({ sections }) {
     <nav ref={navRef} aria-label="프로젝트 상세 목차" className="detail-nav border-b border-line bg-panel md:sticky md:top-16 md:z-30 lg:top-0">
       <div className="page-container flex flex-wrap gap-x-5 sm:gap-x-7">
         {sections.map(({ id, title }) => (
-          <a key={id} href={`#${id}`} className="focus-ring text-link" aria-current={activeId === id ? 'location' : undefined}>
+          <a key={id} href={`#${id}`} className="focus-ring text-link" aria-current={activeId === id ? 'location' : undefined}
+            onClick={event => {
+              navigateSection(event)
+              // Two anchors near the footer may share a single scroll position.
+              if (event.defaultPrevented) setActiveId(id)
+            }}>
             {title}
           </a>
         ))}

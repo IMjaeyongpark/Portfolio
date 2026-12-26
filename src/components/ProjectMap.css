@@ -9,6 +9,16 @@
   flex-wrap: nowrap;
   width: fit-content;
   margin-inline: auto;
+  position: relative;
+  z-index: 1;
+  background: #e3ebf8;
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 2px #2238620b;
+}
+.project-map .flow-switch button { border-radius: .765rem; }
+.project-map .flow-switch button[aria-pressed="true"] {
+  color: #224bab;
+  box-shadow: 0 2px 6px #22386218, 0 1px 2px #2238620e;
 }
 .project-map .flow-switch button, .flow-steps button {
   padding-inline: clamp(.45rem, 3.25cqi, 1rem);
@@ -35,7 +45,7 @@
   isolation: isolate;
   position: relative;
   margin: .375rem auto 0;
-  background: radial-gradient(ellipse closest-side, #dde7fa, #f1f5fc 55%, transparent);
+  background: radial-gradient(ellipse closest-side at 50% 60%, #c1d7fc, #dbe9fe 56%, transparent);
 }
 .flow-stage::before, .flow-stage[data-layout="failover"]::after {
   content: "";
@@ -45,7 +55,7 @@
   height: 18%;
   bottom: 0;
   left: 15.5%;
-  background: radial-gradient(ellipse closest-side, #1c326838, #4260a716 56%, transparent);
+  background: radial-gradient(ellipse closest-side, #1c32684a, #4260a71c 56%, transparent);
 }
 .flow-stage[data-layout="pipeline"]::before { bottom: 2%; width: 88%; left: 6%; height: 13%; }
 .flow-stage[data-layout="failover"]::before, .flow-stage[data-layout="failover"]::after {
@@ -54,12 +64,14 @@
 }
 .flow-stage[data-layout="failover"]::after { left: 55%; }
 .flow-stage canvas, .flow-still { position: absolute; width: 100%; height: 100%; inset: 0; }
+.flow-stage[data-layout="provisioning"] :is(canvas, .flow-still) { transform: scale(1.08); }
 .flow-still { background: url('../assets/scene-previews.webp') 0 0 / 200% 200% no-repeat; }
 [data-layout="pipeline"] .flow-still { background-position: 100% 0; }
 [data-layout="failover"] .flow-still { background-position: 0 100%; }
 [data-layout="failover"] .flow-still[data-selection="1"] { background-position: 100% 100%; }
 .flow-play {
   position: absolute;
+  isolation: isolate;
   display: grid;
   place-content: center;
   bottom: 0;
@@ -68,6 +80,15 @@
   height: 2.75rem;
   color: var(--color-muted);
   border-radius: 50%;
+}
+.flow-play::before {
+  content: "";
+  position: absolute;
+  inset: .3rem;
+  z-index: -1;
+  border-radius: inherit;
+  background: #ffffffd6;
+  border: 1px solid #dce6f7;
 }
 .flow-steps {
   width: min(100%, 30rem);
@@ -89,12 +110,17 @@
   content: "";
 }
 @media (hover: hover) and (pointer: fine) {
-  .flow-play:hover { background: #ffffffbd; color: var(--color-ink); }
+  .flow-play:hover { color: var(--color-accent); }
+  .flow-play:hover::before { background: white; border-color: var(--color-edge); }
   .flow-steps button:hover { color: var(--color-accent); }
 }
 @media (width < 48rem) {
   .project-map { justify-self: center; }
   .flow-stage { max-width: 28rem; }
+}
+/* Make room for the experience links on shorter laptop displays. */
+@media (width >= 64rem) and (height < 44rem) {
+  .flow-stage { max-width: clamp(18rem, (100svh - 27.5rem) * 5 / 3, 61svh); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html:not([data-input="keyboard"]) .flow-caption p { animation: hero-enter 240ms var(--ease-out); }
@@ -103,7 +129,7 @@
 .flow-caption {
   width: min(100%, 30rem);
   margin-inline: auto;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid #d2ddec;
   padding-top: .875rem;
 }
 .flow-caption h2 {
@@ -112,6 +138,7 @@
   letter-spacing: -.02em;
 }
 .flow-caption h2 span { font-size: .8125rem; color: var(--color-accent); margin-right: .375rem; }
+.flow-caption .text-link { color: var(--color-accent); }
 .flow-caption p {
   color: var(--color-muted);
   margin: .375rem 0 0;

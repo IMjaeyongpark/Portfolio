@@ -1,0 +1,90 @@
+.diagram-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  outline-offset: -3px;
+}
+.diagram-trigger > span {
+  position: absolute;
+  right: .75rem;
+  bottom: .75rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-panel);
+  color: var(--color-accent);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 2px 8px rgb(24 33 53 / .09);
+}
+html:has(.diagram-viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.diagram-viewer[open] {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(96vw, 100rem);
+  height: 94dvh;
+  max-width: none;
+  max-height: none;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-radius: 1rem;
+  overflow: hidden;
+  color: var(--color-ink);
+  background: var(--color-panel);
+  box-shadow: 0 20px 80px rgb(10 26 59 / .2);
+}
+.diagram-viewer::backdrop { background: rgb(15 28 51 / .5); }
+.diagram-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  gap: .25rem;
+  padding: .5rem clamp(.5rem, 1.6vw, 1.5rem);
+  border-bottom: 1px solid var(--color-line);
+  font-size: .875rem;
+  font-weight: 550;
+}
+.diagram-toolbar > span { margin-right: auto; }
+.diagram-toolbar output { min-width: 3rem; text-align: center; font-variant-numeric: tabular-nums; }
+.diagram-toolbar button {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding-inline: .5rem;
+  border-radius: .625rem;
+  outline-offset: -2px;
+}
+.diagram-toolbar button:last-child { background: var(--color-surface); }
+.diagram-viewport {
+  position: relative;
+  container-type: size;
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+}
+.diagram-viewport img {
+  flex: none;
+  margin: auto;
+  max-width: none;
+  width: calc(min(100cqw, 100cqh * var(--ratio, 1)) * var(--zoom));
+  height: auto;
+}
+@media (hover: hover) {
+  .diagram-toolbar button:enabled:hover, .diagram-trigger:hover > span {
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .diagram-viewer[open] { animation: diagram-open 210ms var(--ease-out); }
+  @keyframes diagram-open {
+    from { opacity: 0; transform: scale(.985); }
+    to { opacity: 1; transform: none; }
+  }
+}

@@ -13,10 +13,10 @@ export default function Skills() {
         <div className="border-t border-line">
           {skillGroups.map((group, index) => (
             <Reveal key={group.category} animate delay={(index % 3) * 30}>
-              <article className="grid gap-3 border-b border-line py-4 sm:grid-cols-[14rem_1fr] sm:items-center sm:gap-5 lg:grid-cols-[17rem_1fr]">
+              <article className="grid gap-3 border-b border-line py-4 md:grid-cols-[12.5rem_1fr] md:items-center md:gap-5 lg:grid-cols-[16rem_1fr]">
                 <div className="flex items-center gap-2.5">
                   <span className="icon-surface" data-tone={group.tone}>
-                    <Icon name={group.icon || 'backend'} size={18} />
+                    <Icon name={group.icon || 'backend'} size={19} />
                   </span>
                   <h3 className="text-base leading-5 font-semibold text-ink">{group.category}</h3>
                 </div>

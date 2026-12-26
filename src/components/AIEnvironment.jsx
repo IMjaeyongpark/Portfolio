@@ -29,7 +29,7 @@ export default function AIEnvironment() {
         </Reveal>
         <details className="ai-details group border-y border-line">
           <summary className="focus-ring flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
-            {data.detailsLabel}<Icon name="arrow" size={18} className="shrink-0 rotate-90 group-open:-rotate-90" />
+            {data.detailsLabel}<Icon name="chevron" size={20} className="shrink-0 group-open:rotate-180" />
           </summary>
           <div className="pb-8">
             <div className="pt-4">

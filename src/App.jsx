@@ -11,8 +11,11 @@ import Footer from './components/Footer'
 import ProjectDetail from './components/ProjectDetail'
 import { projects } from './data/projects'
 import { miniProjects } from './data/miniProjects'
+import { watchNavigation } from './sectionNavigation'
 
 export default function App() {
+  useEffect(watchNavigation, [])
+
   useEffect(() => {
     const root = document.documentElement
     const navigationKeys = new Set(['Tab', 'Enter', ' ', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'PageUp', 'PageDown'])

@@ -8,10 +8,10 @@ export const portfolio = {
   homeCaption: 'Development · Deployment · Operations',
   focusTitle: 'Experience in practice',
   focusAreas: [
-    { type: '실무', title: '혼잡도 데이터 개방', description: '지하철 실시간 데이터 수집과 Open\u00a0API 서비스 이관', href: '/projects/subway-data-open' },
-    { type: '실무', title: 'Kubernetes 이전', description: 'Docker\u00a0Compose 서비스를 KT\u00a0Cloud Kubernetes·Helm으로 이전', href: '/mini-projects/gis-3d-building' },
-    { type: '사내 테스트', title: '테스트 VM 자동화', description: '사내 3개 프로젝트에 IaC를 적용해 테스트 VM 8대 관리', href: '/projects/hyper-v-iac' },
-    { type: '개인 프로젝트', title: 'GitOps 배포', description: 'Jenkins 빌드와 Nexus 이미지 저장을 Argo\u00a0CD 배포로 연결', href: '/projects/gitops-devops' },
+    { type: '실무', title: '혼잡도 데이터 개방', icon: 'train', description: '지하철 실시간 데이터 수집과 Open\u00a0API 서비스 이관', href: '/projects/subway-data-open' },
+    { type: '실무', title: 'Kubernetes 이전', icon: 'cloud', description: 'Docker\u00a0Compose 서비스를 KT\u00a0Cloud Kubernetes·Helm으로 이전', href: '/mini-projects/gis-3d-building' },
+    { type: '사내 테스트', title: '테스트 VM 자동화', icon: 'iac', description: '사내 3개 프로젝트에 IaC를 적용해 테스트 VM 8대 관리', href: '/projects/hyper-v-iac' },
+    { type: '개인 프로젝트', title: 'GitOps 배포', icon: 'devops', description: 'Jenkins 빌드와 Nexus 이미지 저장을 Argo\u00a0CD 배포로 연결', href: '/projects/gitops-devops' },
   ],
   github: 'https://github.com/IMjaeyongpark',
   links: [

@@ -1,36 +1,43 @@
-// A new destination starts from the current position. Carry the velocity
-// forward only when it still points at the destination, without overshoot.
+// Exact critically damped spring. Time is in seconds, velocity in px/s.
+// Sample from the last visible position when the destination changes.
 export function createScrollMotion(write) {
   let frame = null
   let velocity = 0
 
   function cancel() {
-    cancelAnimationFrame(frame)
+    if (frame !== null) cancelAnimationFrame(frame)
     frame = null
     velocity = 0
   }
 
-  function start(from, to, duration, onFinish) {
-    const delta = to - from
-    const slope = Math.max(0, Math.min(3, velocity * duration / delta))
+  function start(from, to, initialVelocity = velocity) {
     cancel()
-    if (!duration || Math.abs(delta) < 1) {
+    const offset = from - to
+    const distance = Math.abs(offset)
+    const finish = () => {
+      frame = null
+      velocity = 0
       write(to)
-      onFinish?.()
-      return
     }
+    if (distance < 1) return finish()
 
+    // Small corrections settle faster than a page turn. Limit incoming
+    // speed toward the target to prevent overshoot, retaining reverse inertia.
+    const response = .19 + .19 * Math.min(1, distance / 720)
+    const omega = 2 * Math.PI / response
+    const speed = Math.min(omega * distance, Math.abs(initialVelocity))
+    const impulse = Math.sign(initialVelocity) * speed + omega * offset
     const started = performance.now()
+
     function tick(now) {
-      const t = Math.min(1, Math.max(0, (now - started) / duration))
-      const progress = t * t * (3 - 2 * t) + slope * t * (1 - t) ** 2
-      velocity = delta / duration * (1 - t) * (6 * t + slope * (1 - 3 * t))
-      write(from + delta * progress)
-      if (t < 1) frame = requestAnimationFrame(tick)
-      else {
-        frame = null
-        onFinish?.()
-      }
+      const elapsed = Math.max(0, now - started) / 1000
+      const decay = Math.exp(-omega * elapsed)
+      const remaining = (offset + impulse * elapsed) * decay
+      if (Math.abs(remaining) < .75) return finish()
+
+      velocity = impulse * decay - omega * remaining
+      write(to + remaining)
+      frame = requestAnimationFrame(tick)
     }
     frame = requestAnimationFrame(tick)
   }

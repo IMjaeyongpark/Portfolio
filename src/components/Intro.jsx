@@ -16,10 +16,9 @@ export default function Intro() {
             </h1>
             <p className="hero-role font-medium text-muted tracking-[-0.015em]">{portfolio.role}</p>
           </div>
-          <ProjectMap />
           <div className="md:self-start">
             <p className="hero-statement whitespace-pre-line font-semibold tracking-[-0.02em]">{portfolio.intro}</p>
-            <p className="mt-4 max-w-[28rem] text-base leading-[1.75] text-muted">{portfolio.supportingText}</p>
+            <p className="hero-copy mt-4 text-base leading-[1.75] text-muted">{portfolio.supportingText}</p>
             <div className="hero-actions flex flex-wrap items-center gap-3">
               <a href="#projects" onClick={navigateSection} className="focus-ring button-primary pressable">
                 {portfolio.projectLinkLabel}<Icon name="arrow" size={18} className="rotate-90" />
@@ -38,6 +37,7 @@ export default function Intro() {
               ))}
             </div>
           </div>
+          <ProjectMap />
         </div>
         <Reveal animate>
           <aside aria-label={portfolio.focusTitle}>
@@ -45,7 +45,9 @@ export default function Intro() {
               {portfolio.focusAreas.map((area) => (
                 <li key={area.title}>
                   <a href={area.href} className="focus-ring group block h-full">
-                    <span className="mb-1.5 block text-[13px] text-muted">{area.type}</span>
+                    <span className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-accent">
+                      {area.icon && <Icon name={area.icon} size={16} />}{area.type}
+                    </span>
                     <h2 className="flex items-center justify-between gap-2 text-[18px] font-semibold tracking-[-0.015em] group-hover:text-accent">
                       {area.title}<Icon name="diagonal" size={17} className="shrink-0 text-muted group-hover:text-accent" />
                     </h2>
