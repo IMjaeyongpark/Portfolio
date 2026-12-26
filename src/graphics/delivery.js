@@ -1,4 +1,4 @@
-import { casing, ink, led, pulse } from './palette.js'
+import { casing, ceramic, silver, sapphire, iris, led, pulse } from './palette.js'
 
 // A swept figure eight. The depth offset separates the two lanes at the crossing.
 // Packets and geometry share this moving frame, including the banking of the track.
@@ -42,7 +42,7 @@ function lane(progress) {
 }
 
 function track({ vertex, triangle }) {
-  // Rounded graphite chassis, inset running lights and a polished lip.
+  // One continuous enamel ribbon. A lighter thread marks the delivery path.
   const profile = []
   for (const side of [1, -1]) {
     const add = (u, v, a, b, color) => profile.push([u * side, v * side, a * side, b * side, color])
@@ -51,26 +51,27 @@ function track({ vertex, triangle }) {
         const angle = (i / 5 + (sign < 0 ? -1 : 0)) * Math.PI / 2
         const a = Math.cos(angle)
         const b = Math.sin(angle)
-        add(27 + 5 * a, sign * 6 + 5 * b, a, b, 0xb4b9bd)
-      }
-      if (sign === -1) {
-        for (const [height, color] of [[-4, casing], [-1, ink], [0, led], [1, ink], [4, casing]]) {
-          add(32, height, 1, 0, color)
-        }
+        add(28 + 5 * a, sign * 4 + 5 * b, a, b, silver)
       }
     }
-    for (const [width, color] of [[25, 0xf2f6fc], [23, 0x44597b], [18, casing], [1.5, ink], [0, led],
-      [-1.5, ink], [-18, casing], [-23, 0x44597b], [-25, 0xf2f6fc]]) {
-      add(width, 11 + (25 - Math.abs(width)) * .035, 0, 1, color)
+    for (const [width, color] of [[27, ceramic], [25, sapphire], [2, sapphire], [0, led],
+      [-2, sapphire], [-25, sapphire], [-27, ceramic]]) {
+      add(width, 9 + (27 - Math.abs(width)) * .04, 0, 1, color)
     }
   }
   const size = profile.length
   for (let i = 0; i < segments; i++) {
     const { point } = frame(i * turns / segments)
     const center = point(0, 0)
+    const tint = Math.max(0, center[0] / 207) ** 3
+    const enamel = [16, 8, 0].reduce((value, shift) => {
+      const blue = (sapphire >> shift) & 255
+      const violet = (iris >> shift) & 255
+      return value | (Math.round(blue + (violet - blue) * tint) << shift)
+    }, 0)
     for (const [u, v, a, b, color] of profile) {
       const normal = point(a, b).map((n, j) => n - center[j])
-      vertex(point(u, v), normal, color, 'glass')
+      vertex(point(u, v), normal, color === sapphire ? enamel : color, 'glass')
     }
   }
   for (let i = 0; i < segments; i++) {
@@ -90,10 +91,10 @@ export function buildDelivery(mesh, model) {
   if (model === 'delivery-signal') {
     box(0, 0, 0, 12, 4, 3, 1.4, pulse, 'light')
   } else if (model === 'delivery-image') {
-    box(0, 0, -10, 34, 33, 6, 2.8, casing, 'glass')
-    box(0, 0, -6, 32, 31, 3, 1.3, pulse, 'light')
-    box(0, 0, 4, 35, 34, 19, 4, 0xfafafa, 'metal')
-    for (const x of [-8, 0, 8]) box(x, 0, 13.6, 4, 20, 2, .9, 0x444649, 'glass')
+    box(0, 0, -11, 39, 37, 9, 4, casing, 'glass')
+    box(0, 0, -6, 37, 35, 3, 1.5, led, 'light')
+    box(0, 0, 5, 40, 38, 22, 6, ceramic)
+    for (const x of [-5, 5]) box(x, 0, 16, 5, 21, 2, 1, sapphire, 'glass')
   }
 }
 
@@ -106,7 +107,7 @@ export function drawDelivery(draw, time, selection) {
     // Emphasize the selected stage without jumping the packet ahead on click.
     const emphasis = Math.max(0, Math.cos((progress - .125 - selection / 4) * turns)) ** 12
     draw('delivery-image', ...packet.point(0, 29 + 7 * emphasis), 1, ...packet.angles, emphasis * .5)
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 4; i++) {
       const signal = lane(progress - .024 - i * .015)
       draw('delivery-signal', ...signal.point(0, 13), 1 - i * .13, ...signal.angles)
     }

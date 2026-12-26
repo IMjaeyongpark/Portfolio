@@ -1,59 +1,35 @@
-import { casing, ink, led, pulse, signal } from './palette.js'
+import { casing, ceramic, silver, sapphire, iris, led, pulse } from './palette.js'
 
-// One virtual endpoint routes to either physical host. Hardware stays in
-// place when the active server changes; only the link and indicators change.
+// One virtual endpoint, two physical machines. The cable and front panels
+// identify the selected path even while the animation is paused.
 const spacing = 143
 const centerY = -40
 const pitch = .25
-const silver = 0xdadfe0
-const slate = 0x797c82
 
 function server(box, active) {
-  const skin = active ? casing : 0xa4a7a9
-  const indicator = active ? led : 0xcbd0d5
-  // Brushed enclosure, recessed front panel and rack ears.
-  box(0, 0, 0, 136, 176, 106, 8, silver)
-  box(0, 0, 52, 123, 164, 6, 3, ink, 'matte')
-  for (const side of [-1, 1]) {
-    box(side * 61, 0, 53, 7, 154, 5, 2, silver)
-    for (const y of [-70, -8, 70]) box(side * 61, y, 56, 3, 3, 1, .5, slate)
-    box(side * 68, -1, -3, 2, 152, 81, 1, skin)
-    box(side * 69, 1, 30, 1, 128, 2, .5, indicator, 'light')
-    for (let i = 0; i < 11; i++) {
-      box(side * 69, -59 + i * 5, -4, 1.5, 2, 46, .7, ink, 'matte')
-    }
-    for (let i = 0; i < 5; i++) {
-      box(side * (33 + i * 5), 88, 0, 2, 1, 66, .5, slate)
-    }
-  }
+  const panel = active ? sapphire : silver
+  const light = active ? pulse : ceramic
 
-  // Six hot-swap shelves with a lever, cooling slots and drive status.
-  for (let row = 0; row < 6; row++) {
-    const y = 42 - row * 22
-    box(0, y, 55, 112, 19.5, 7, 2, skin)
-    box(-6, y, 58, 67, 15, 3, 1.4, ink, 'matte')
-    for (let i = 0; i < 11; i++) box(-36 + i * 6, y, 60, 2.5, 11, 1.6, .8, 0x515558)
-    box(-48, y, 59, 8, 14, 4, 1.8, silver)
-    box(41, y, 58, 21, 14, 3, 1.5, ink)
-    box(41, y, 60, 13, 3, 1.5, .7, indicator, 'light')
+  box(0, 0, 0, 124, 163, 94, 10, casing, 'matte')
+  box(0, -82, 0, 128, 13, 98, 6, silver)
+  for (let row = 0; row < 4; row++) {
+    const y = 60 - row * 41
+    box(0, y, 0, 138, 38, 108, 10, ceramic)
+    box(0, y, 52, 122, 28, 9, 4.5, panel, 'glass')
+    for (const x of [-44, -33, -22]) box(x, y, 57, 4, 10, 2, 1, casing, 'matte')
+    box(35, y, 57, 26, 4, 2, 1, light, 'light')
+    if (row === 0) box(-9, y, 57, 6, 6, 2, 1, active ? led : silver, 'light')
   }
-
-  box(0, 67, 55, 112, 23, 8, 3, skin, 'glass')
-  box(-9, 67, 59, 82, 9, 2, 1, ink)
-  box(-9, 67, 60, 76, 2, 1, .5, active ? 0x2f66c4 : slate, 'light')
-  box(43, 67, 59, 10, 10, 4, 2, silver)
-  box(43, 67, 61, 5, 5, 2, 1, indicator, 'light')
+  // The inlet meets the end of the cable just above the top shelf.
+  box(0, 82, 0, 26, 10, 26, 5, panel, 'glass')
 }
 
 function networkSwitch(box) {
-  box(0, 0, 0, 108, 36, 69, 8, silver)
-  box(0, 0, 0, 109, 18, 70, 5, 0x161d21, 'glass')
-  for (let i = -3; i <= 3; i++) {
-    box(i * 13, 0, 35, 10, 10, 2, 1, ink)
-    box(i * 13, 3, 36, 6, 2, 1, .5, led, 'light')
+  box(0, 0, 0, 109, 39, 69, 12, ceramic)
+  box(0, 0, 33, 92, 21, 7, 3.5, casing, 'glass')
+  for (let i = -2; i <= 2; i++) {
+    box(i * 15, 0, 37, 8, 5, 2, 1, i === 0 ? pulse : led, 'light')
   }
-  box(0, 18, 0, 38, 2, 26, 1, casing)
-  for (const x of [-8, 0, 8]) box(x, 19, 0, 4, 1, 14, .5, led, 'light')
 }
 
 // A quarter ellipse joins the switch to the top of the rack. Sampling the
@@ -73,8 +49,8 @@ function cable({ vertex, triangle }, active) {
     for (let j = 0; j < sides; j++) {
       const theta = 2 * Math.PI * j / sides
       const normal = [-Math.sin(tangent) * Math.cos(theta), Math.cos(tangent) * Math.cos(theta), Math.sin(theta)]
-      const point = center.map((p, axis) => p + normal[axis] * 4)
-      ring.push(vertex(point, normal, active ? casing : 0x93979c, 'glass'))
+      const point = center.map((p, axis) => p + normal[axis] * 5)
+      ring.push(vertex(point, normal, active ? sapphire : silver, 'glass'))
     }
     if (previous) {
       for (let j = 0; j < sides; j++) {
@@ -95,8 +71,7 @@ export function buildFailover(mesh, model) {
     case 'failover-idle': return server(box, false)
     case 'failover-link': return cable(mesh, true)
     case 'failover-spare': return cable(mesh, false)
-    case 'failover-activity': return box(0, 0, 0, 14, 3, 1, .5, pulse, 'light')
-    case 'failover-signal': return box(0, 0, 0, 14, 14, 14, 7, signal, 'light')
+    case 'failover-signal': return box(0, 0, 0, 20, 20, 20, 10, iris, 'glass')
   }
 }
 
@@ -109,13 +84,6 @@ export function drawFailover(draw, time, selection) {
     draw(active ? 'failover-live' : 'failover-idle', spacing * side, centerY, 0, 1, yaw, pitch, 0, power * .16)
     draw(active ? 'failover-link' : 'failover-spare', 0, 0, 0, 1, side < 0 ? Math.PI : 0)
     if (!active) continue
-
-    // The scan light follows the front bezel in local rack coordinates.
-    const x = -9 + 30 * Math.sin(time * 3)
-    const z = 61 * Math.cos(yaw) - x * Math.sin(yaw)
-    draw('failover-activity', spacing * side + x * Math.cos(yaw) + 61 * Math.sin(yaw),
-      centerY + 67 * Math.cos(pitch) - z * Math.sin(pitch),
-      67 * Math.sin(pitch) + z * Math.cos(pitch), 1, yaw, pitch)
 
     const t = (time * .75 + .48) % 1
     const [px, py] = route(t * Math.PI * .5)

@@ -45,7 +45,7 @@ export default function Intro() {
               {portfolio.focusAreas.map((area) => (
                 <li key={area.title}>
                   <a href={area.href} className="focus-ring group block h-full">
-                    <span className="mb-1.5 flex items-center gap-1.5 text-[13px] font-semibold text-accent">
+                    <span className="experience-badge mb-1.5 gap-1.5">
                       {area.icon && <Icon name={area.icon} size={16} />}{area.type}
                     </span>
                     <h2 className="flex items-center justify-between gap-2 text-[18px] font-semibold tracking-[-0.015em] group-hover:text-accent">

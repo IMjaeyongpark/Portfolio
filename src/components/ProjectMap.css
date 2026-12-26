@@ -11,13 +11,13 @@
   margin-inline: auto;
   position: relative;
   z-index: 1;
-  background: #e3ebf8;
+  background: #dfe7f6bf;
   border-radius: 1rem;
   box-shadow: inset 0 1px 2px #2238620b;
 }
 .project-map .flow-switch button { border-radius: .765rem; }
 .project-map .flow-switch button[aria-pressed="true"] {
-  color: #224bab;
+  color: var(--color-accent);
   box-shadow: 0 2px 6px #22386218, 0 1px 2px #2238620e;
 }
 .project-map .flow-switch button, .flow-steps button {
@@ -45,7 +45,7 @@
   isolation: isolate;
   position: relative;
   margin: .375rem auto 0;
-  background: radial-gradient(ellipse closest-side at 50% 60%, #c1d7fc, #dbe9fe 56%, transparent);
+  background: radial-gradient(ellipse closest-side, #ffffffed 5%, #ffffff4d 68%, transparent);
 }
 .flow-stage::before, .flow-stage[data-layout="failover"]::after {
   content: "";
@@ -55,7 +55,7 @@
   height: 18%;
   bottom: 0;
   left: 15.5%;
-  background: radial-gradient(ellipse closest-side, #1c32684a, #4260a71c 56%, transparent);
+  background: radial-gradient(ellipse closest-side, #263c883d, #536cb31a 56%, transparent);
 }
 .flow-stage[data-layout="pipeline"]::before { bottom: 2%; width: 88%; left: 6%; height: 13%; }
 .flow-stage[data-layout="failover"]::before, .flow-stage[data-layout="failover"]::after {
@@ -64,7 +64,7 @@
 }
 .flow-stage[data-layout="failover"]::after { left: 55%; }
 .flow-stage canvas, .flow-still { position: absolute; width: 100%; height: 100%; inset: 0; }
-.flow-stage[data-layout="provisioning"] :is(canvas, .flow-still) { transform: scale(1.08); }
+.flow-stage[data-layout="provisioning"] :is(canvas, .flow-still) { scale: 1.08; }
 .flow-still { background: url('../assets/scene-previews.webp') 0 0 / 200% 200% no-repeat; }
 [data-layout="pipeline"] .flow-still { background-position: 100% 0; }
 [data-layout="failover"] .flow-still { background-position: 0 100%; }
@@ -137,7 +137,7 @@
   font-weight: 700;
   letter-spacing: -.02em;
 }
-.flow-caption h2 span { font-size: .8125rem; color: var(--color-accent); margin-right: .375rem; }
+.flow-caption h2 span { font-size: .8125rem; color: var(--color-iris); margin-right: .375rem; }
 .flow-caption .text-link { color: var(--color-accent); }
 .flow-caption p {
   color: var(--color-muted);

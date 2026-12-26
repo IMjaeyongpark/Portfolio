@@ -2,7 +2,7 @@
 
 ## Direction
 
-A restrained, light portfolio for reading project scope and outcomes. Preserve the routes, section order, project facts and navigation. The VM, GitOps and SFTP scenes use navy, brushed silver and pale blue light on white. Preserve original architecture diagrams as separate project evidence.
+A restrained, light portfolio for reading project scope and outcomes. Preserve the routes, section order, project facts and navigation. The VM, GitOps and SFTP scenes use sapphire blue, satin silver and small iris reflections on white. Preserve original architecture diagrams as separate project evidence.
 
 - `DESIGN_VARIANCE: 4`
 - `MOTION_INTENSITY: 4`
@@ -10,14 +10,14 @@ A restrained, light portfolio for reading project scope and outcomes. Preserve t
 
 ## Foundations
 
-- Tokens in `src/index.css` define ink `#141e32`, muted `#445268`, text accent `#2f50b7`, surface `#f7f8fb`, line `#e2e6ed` and white panels. Reserve cobalt `#395fd2` for primary actions and emphasis. Selected tabs use a white surface with dark text. Match the blue signal and silver lights in `src/graphics/palette.js` and refresh the stills when changing the WebGL palette.
+- Tokens in `src/index.css` define ink `#101b34`, muted `#40506b`, link blue `#234fc1`, surface `#f6f8fc`, line `#e0e6f0` and white panels. Sapphire `#2858d8` highlights controls and primary actions. Iris `#6245bf` distinguishes experience labels and infrastructure tags. Use the brighter `#7858de` for decorative marks. Match the materials in `src/graphics/palette.js` and refresh the stills when changing the WebGL palette.
 - Pretendard Variable is self-hosted through the npm package and Vite. Unicode subsets and `font-display: swap` avoid loading a single large full font.
 - The name scales from 64px to 92px with zero tracking. Desktop section titles scale from 32px to 40px. Each chapter shares an English title and Korean introduction defined in `portfolio.js`. Detail titles use a fluid 30–48px size. Body copy uses 16px with 28–32px line height, card copy 15px and metadata 13–14px.
 - Reading width stays around 70ch. Headings keep Korean words together and balance wrapping; prose uses natural wrapping.
 - Below 1024px the page container uses 20px or 32px of horizontal padding. On desktop the container is at most 1344px wide and reserves space on the left for navigation. Section spacing ranges from 56px to 80px. Whitespace and hairlines separate groups.
-- Use three subtle families for the seven skill categories. Development and data use blue, delivery and cloud infrastructure use indigo, and server and collaboration tools use slate. Icons and chips share the category key in `src/data/skills.js`. The text stays the same dark color. Versioned project tags match their category. Use neutral fills for counts and unknown labels.
+- Use three subtle families for the seven skill categories. Development and data use blue, delivery and cloud infrastructure use iris (the indigo group), and server and collaboration tools use slate. Icons and chips share the category key in `src/data/skills.js`. Mix category ink with navy for readable tags. Versioned project tags match their category. Use neutral fills for counts and unknown labels.
 - Keep name and role together. The desktop hero fills the viewport and makes room for the four experience links below the introduction. The interactive diagram sits next to the intro on desktop and follows the intro and links on phones. Short windows and enlarged text can expand without clipping. GitHub sits next to the blog link on desktop and stays in the header on smaller screens.
-- Display experience, status and period as metadata. Place the outcome under the description with medium weight and a visible blue label. Keep measured values with the task that produced them. Use plain chapter headings and retain a single blue full stop after the name.
+- Display experience, status and period as metadata. Place the outcome under the description with medium weight and a visible blue label. Keep measured values with the task that produced them. Use plain chapter headings and retain a single iris full stop after the name.
 - Lucide icons use one 1.75px stroke. Icons supplement text; decorative icons are hidden from assistive technology.
 
 ## Interaction and motion

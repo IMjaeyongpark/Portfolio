@@ -15,7 +15,7 @@ export default function ProjectCover({ project }) {
       <ProjectImage src={project.architecture} optimizedSrc={project.architectureThumbnail || project.architectureOptimized}
         alt={project.architectureAlt || `${project.title} 아키텍처`}
         width={project.architectureWidth} height={project.architectureHeight}
-        pictureClassName="absolute inset-0 block" className="h-full w-full object-contain" />
+        pictureClassName="absolute inset-0 flex items-center justify-center p-3" className="max-h-full w-auto object-contain" />
     )
   }
   const Illustration = illustrations[project.slug]

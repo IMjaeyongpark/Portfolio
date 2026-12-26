@@ -1,135 +1,209 @@
-// The subject stays near the center so narrow cards crop only the landscape.
-function Sky({ sunX, sunY }) {
+import { useId } from 'react'
+
+// Keep the focal points in the middle of the 560 × 220 frame for narrow cards.
+function Gradient({ id, colors, x = 0, y = 1 }) {
+  return (
+    <linearGradient id={id} x2={x} y2={y}>
+      {colors.map((color, i) => <stop key={i} offset={i / (colors.length - 1)} stopColor={color} />)}
+    </linearGradient>
+  )
+}
+
+function Sky({ cx, cy, radius = 0 }) {
+  const id = useId()
   return (
     <>
-      <rect width="560" height="220" fill="#e3edfc" />
-      <circle cx={sunX} cy={sunY} r="48" fill="white" opacity=".9" />
-      <path fill="#d3e2f7" d="M0 91 49 76 86 85 147 72 209 102 269 90 324 105 422 80 463 88 512 66 560 72V220H0Z" />
-      <path fill="#bdd2f1" d="M0 94 69 118 155 105 213 116 262 105 331 128 412 104 467 115 560 91V220H0Z" />
-      <path fill="#eef5ff" d="M0 151h560v69H0z" />
+      <defs>
+        <Gradient id={id} colors={['#bcdaff', '#f0f5ff', '#f0ecff']} />
+        <radialGradient id={`${id}-light`}>
+          <stop stopColor="#fff" stopOpacity=".64" />
+          <stop offset="1" stopColor="#fff" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="560" height="220" fill={`url(#${id})`} />
+      <ellipse cx={cx} cy={cy} rx="217" ry="145" fill={`url(#${id}-light)`} />
+      {radius > 0 && <circle cx={cx} cy={cy} r={radius} fill="white" />}
     </>
   )
 }
 
-export function Subway() {
+// Project the train's doors and windows onto the same receding side plane.
+function TrainWindows() {
+  const top = x => 104 - x * .096
+  const bottom = x => 120 - x * .025
   return (
-    <>
-      <Sky sunX={363} sunY={73} />
-      <g fill="#a8c2e8">
-        <path d="M0 142V91h42v17h16v-4h28v25h25V93h18v12h36v22h44v17zm337 10v-43h27V94h15v36h18V92h22v18h14V81h35v35h32V95h19v23h17V90h24v62z" />
-        <path d="M391 94q30-8 50-25l30 30zM438 71l2-47h2l2 47zM435 38h12v8h-12z" />
-      </g>
-      <path d="M0 144h560v19H0z" fill="#91add8" />
-      <path d="M0 157h560v63H0z" fill="#cddff6" />
-      <path d="M0 186h92m340 10h73m-24-9h79M85 208h166" stroke="#f3f8ff" strokeWidth="3" />
-      <path d="M66 144h26v76H66zm306 21h41v55h-41z" fill="#91aad1" />
-      <path d="m0 136 560 35v19L0 147z" fill="#6382af" />
-      <path d="m0 139 560 37v7L0 144z" fill="#eef5ff" />
-      <path d="m0 133 560 32v9L0 138z" fill="#263e65" />
-      {/* A receding line of cars, with windows and doors on the same axis. */}
-      <g transform="matrix(1 .055 0 1 0 0)">
-        <path d="M0 75h300l47 8 9 53H0z" fill="#223b69" />
-        <path d="M0 79 286 46h52l-21 81L0 128z" fill="#b1c6e7" />
-        <path d="m0 84 289-32-2 67-287 6Z" fill="#f8fbff" />
-        {[0, 66, 159].map((left, i) => (
-          <g key={left} transform={`translate(${left} ${86-i*8}) scale(${[.55,.77,1][i]}) skewY(-5)`}>
-            <rect width="120" height="9" fill="#537fdc" />
-            {[8, 90].map(x => <rect key={x} x={x} y="12" width="21" height="49" rx="1.5" fill="#c4d7ee" />)}
-            {[11, 93].map(x => <rect key={x} x={x} y="16" width="15" height="20" rx="2" fill="#435f8d" />)}
-            <rect x="34" y="16" width="51" height="20" rx="2" fill="#344f7e" />
-            <path d="m41 36 11-20h12L53 36z" fill="#607eaa" />
-            <path d="M60 16v20M18 13v45M100 13v45" stroke="#f2f6fd" />
-          </g>
-        ))}
-        <path d="m0 116 297-10v13L0 125z" fill="#4575db" />
-        <path d="m65 76 1 53m92-64 1 64" stroke="#809aca" strokeWidth="3" />
-        <path d="M282 48q7-5 17-5h43q14 0 17 13l9 47q2 20-14 24h-61q-13-2-13-15V64q0-12 2-16Z" fill="#f8fbff" />
-        <path d="M286 64q0-14 14-14h41q11 0 13 12l7 32h-75Z" fill="#254472" />
-        <path d="m291 90 16-26h40l5 26z" fill="#45679c" />
-        <path d="m304 90 15-26h18l-16 26z" fill="#6385b6" />
-        <path d="M311 57h19" stroke="#dcf3ff" strokeWidth="3" strokeLinecap="round" />
-        <path d="M280 96h86q8 29-13 31h-57q-16 0-16-17z" fill="#3464cf" />
-        <path d="M294 127h60l-6 10h-49z" fill="#324b78" />
-        <path d="M289 104h12l4 5h-14zm57 0h13l-2 5h-15z" fill="#effbff" />
-      </g>
-    </>
-  )
-}
-
-function Pylon({ x, y, size }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${size})`} fill="none" stroke="#4067a4" strokeWidth="3" strokeLinejoin="round">
-      <path d="M-20 118-7 49 0 0l7 49 13 69M-11 78l29 30h-36l29-30-18-29H7l-18 29h22" />
-      <path d="M-5 20-28 30h56L5 20M-8 43l-30 10h76L8 43M0 8v40" />
+    <g fill="#214782" stroke="#eef8ff" strokeLinejoin="round" strokeWidth="2">
+      {[[0, 29], [35, 50], [56, 90], [99, 117], [125, 165], [179, 202], [211, 251], [259, 282]].map(([a, b], i) => (
+        <g key={a}>
+          <path d={`M${a} ${top(a)} L${b} ${top(b)} V${bottom(b)} L${a} ${bottom(a)} Z`} />
+          {i % 2 ? (
+            <path d={`M${(a + b) / 2} ${top(a)} V${bottom(a)}`} />
+          ) : (
+            <path d={`M${a + 3} ${bottom(a) - 1} L${a + 14} ${top(a + 14) + 1} h11 L${a + 14} ${bottom(a) - 1}Z`}
+              fill="#80b4ff" opacity=".5" stroke="none" />
+          )}
+        </g>
+      ))}
     </g>
   )
 }
 
-function Tower({ x, y, size }) {
+export function Subway() {
+  const id = useId()
+  return (
+    <>
+      <Sky cx={372} cy={69} radius={44} />
+      <defs>
+        <Gradient id={`${id}-body`} colors={['#fff', '#f4f9ff', '#a8c3ec']} />
+        <Gradient id={`${id}-glass`} x={.7} colors={['#153268', '#3764ac', '#122e60']} />
+        <Gradient id={`${id}-nose`} x={1} y={.3} colors={['#2046af', '#3777f6', '#2858d8']} />
+      </defs>
+      <path d="M0 110Q96 61 190 105T370 99Q414 65 448 77T560 91V220H0Z" fill="#bfcdf6" />
+      <path d="M435 81 438 42h2l3 39zM438 47V26" stroke="#6b8dc9" strokeWidth="2" fill="#6b8dc9" />
+      <rect x="433" y="42" width="12" height="8" rx="2" fill="#5278b7" />
+      <path d="M366 118Q400 108 425 82T474 93Q501 113 560 94V160H366Z" fill="#98b8ec" />
+      <path d="M350 152v-42h40v13h18V99h13v18h9v-8h18v19h24V95h21v22h12V79h26v38h29v35Z" fill="#678fd0" />
+      <path d="M0 152h560v68H0z" fill="#c4dcfc" />
+      <path d="M415 207h78m-15-6h82M46 179h101m18 9h31" stroke="white" strokeWidth="2" opacity=".8" />
+
+      <path d="M57 152h25v68H57zm266 15h41v53h-41z" fill="#6d93cf" />
+      <path d="M57 152h10v68H57zm266 15h15v53h-15z" fill="#9dbaee" />
+      <path d="M0 142 560 176v19L0 155z" fill="#577abf" />
+      <path d="M0 141 560 172v14L0 149z" fill="#f3f8ff" />
+      <path d="M0 137 560 167v7L0 142z" fill="#203965" />
+
+      <path d="M0 129 362 141l-8 15L0 137z" fill="#152e5d" />
+      <path d="M0 88 303 49h40l-50 97L0 133Z" fill={`url(#${id}-body)`} />
+      <path d="M0 93 296 58v8L0 98Z" fill="#748af6" />
+      <TrainWindows />
+      <path d="M0 124 300 122v17L0 130Z" fill="#2858d8" />
+      <path d="M94 76v61m78-71v75" stroke="#345c97" strokeWidth="3" />
+      <path d="M284 77q0-28 23-28h37q22 0 28 25l12 47q6 29-19 29h-61q-20 0-20-20Z" fill="white" />
+      <path d="M289 79q0-24 19-24h34q19 0 25 22l9 36q-19 5-46 5t-41-5Z" fill={`url(#${id}-glass)`} />
+      <path d="M295 106 318 71h28l-26 39-25-2zm33 5 25-38 3 5-22 33z" fill="#a1ceff" opacity=".4" />
+      <path d="M315 64h23" stroke="#e3f3ff" strokeWidth="3" strokeLinecap="round" />
+      <path d="M284 118q49 11 99 0 10 32-18 32h-61q-20 0-20-20Z" fill={`url(#${id}-nose)`} />
+      <path d="m295 128 17 3 3 5-16-2zm79 0-17 3-3 5 16-2z" fill="white" />
+    </>
+  )
+}
+
+function CoolingTower({ id, x, y, size }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`}>
-      <path d="M-27 0h54q-10 61 16 106h-86Q-17 60-27 0" fill="#7798cb" />
-      <path d="M-23 0H9q-8 61 9 106h-58Q-15 57-23 0" fill="#aec7e8" />
-      <path d="M-26 0h15q3 67-10 106h-20Q-17 61-26 0" fill="#eef5ff" />
-      <path d="M-28 0h56M-40 103h80" stroke="#486b9d" strokeWidth="5" />
+      <path d="M-29 0H29Q18 57 47 107H-47Q-18 57-29 0Z" fill={`url(#${id}-tower)`} />
+      <path d="M-29 0H29" stroke="#4368ca" strokeWidth="6" />
+      <path d="M-29-3H29" stroke="#fff" strokeWidth="2" />
+      <path d="M-45 105H45" stroke="#254f9b" strokeWidth="5" />
     </g>
   )
 }
 
 export function Power() {
+  const id = useId()
   return (
     <>
-      <Sky sunX={214} sunY={73} />
-      <path d="M0 139h181l28-22 27 23h80l62-13 63 10 119-22v45H0z" fill="#98b5df" />
-      <g fill="none" stroke="#6689bd" strokeWidth="1.5">
-        <path d="M-5 54Q58 107 124 82q95 66 237-18 107 52 202-14M-5 76q55 39 123 22 110 58 233-11 109 52 212-9" />
+      <Sky cx={195} cy={86} />
+      <defs>
+        <Gradient id={`${id}-tower`} x={1} y={0} colors={['#abbcf2', '#5575bb', '#96b8ee', '#edf7ff', '#fff']} />
+        <Gradient id={`${id}-lake`} colors={['#ddebff', '#98bafa']} />
+        <Gradient id={`${id}-hills`} colors={['#8299e2', '#bfd7ff']} />
+      </defs>
+      <path d="M0 100Q67 119 124 92T261 106T423 81Q471 58 560 86V166H0Z" fill="#b1c7f7" />
+      <path d="M0 82Q89 84 147 128T304 119Q385 75 453 116Q503 142 560 99V162H0Z" fill={`url(#${id}-hills)`} />
+      <path d="M166 39q8-14 22-11 25-32 55 1 26-5 38 15h-45q-7-10-24-5Z" fill="#fff" opacity=".74" />
+
+      <path d="M-8 48Q80 104 162 83T384 60M444 60Q504 80 568 33M-8 73Q68 124 164 104T377 83M451 83Q508 110 568 70"
+        stroke="#6082c8" strokeWidth="1.4" fill="none" />
+      <CoolingTower id={id} x={188} y={80} size={.7} />
+      <CoolingTower id={id} x={254} y={51} size={1} />
+      <path d="M61 158v-10h60v-10h64v20zm213 0v-25h29v-16l27 15v-15l26 15v26Z" fill="#3866be" />
+      <path d="M139 146h27m131-4h13m8 0h13m8 0h11" stroke="#daefff" strokeWidth="4" />
+      <g stroke="#1b448c" strokeWidth="3" strokeLinejoin="round" fill="none">
+        <path d="M392 159 407 77 414 32l7 45 15 82M410 50 384 60h60l-26-10M407 71l-30 12h74l-30-12" />
+        <path d="M407 84 427 111h-26l32 37h-38l32-37M401 111l20-27" strokeWidth="2" />
       </g>
-      <Pylon x={142} y={63} size={.74} />
-      <Tower x={306} y={75} size={.72} />
-      <Tower x={242} y={48} size={1} />
-      <path d="M121 154v-10h47v-8h35v18zm149 0v-24h33v-12l23 10v-10l22 10v26z" fill="#4871bb" />
-      <path d="M280 135h17m14 0h8m10 0h8" stroke="#d4e9ff" strokeWidth="4" />
-      <Pylon x={389} y={34} size={1.03} />
-      <path d="M0 148h560v11H0z" fill="#395b96" />
-      <path d="M0 159h560v61H0z" fill="#c4daf6" />
-      <path d="M202 159h76l-25 6 16 6-26 3 12 5h-43l17-8-24-4 15-2z" fill="#eaf2ff" />
-      <path d="M0 164h129m36 18h59m100 7h140m-65-17h161M95 207h150" stroke="#edf5ff" strokeWidth="3" />
-      <path d="m0 186 143 34H0zm560-9-82 11-45 18-93 14h220z" fill="#6f94ca" />
+      <path d="M0 155h560v7H0z" fill="#2b529e" />
+      <path d="M0 162h560v58H0z" fill={`url(#${id}-lake)`} />
+      <path d="M169 162h125l-32 7 18 4-44 4 28 6-16 8-12-5 8-3-41-6 23-5-29-3z" fill="#fff" opacity=".57" />
+      <path d="M42 178h130m35 16h42m47-17h110m9 9h145" stroke="white" strokeWidth="2" opacity=".7" />
+      <path d="M0 184q121 8 183 36H0zm560-8q-48 15-98 14t-137 30h235z" fill="#3764b5" />
     </>
   )
 }
 
+function Pines({ x, y, size }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${size})`}>
+      {[[-22, .6], [0, 1], [26, .78], [47, .44]].map(([left, scale]) => (
+        <path key={left} transform={`translate(${left}) scale(${scale})`}
+          d="M0-88Q-4-70-11-59l5-2-10 22 7-2-13 26 9-4-12 19h50L13-19l9 4L9-41l7 2L6-61l5 2Q4-70 0-88" />
+      ))}
+    </g>
+  )
+}
+
 export function Park() {
+  const id = useId()
   return (
     <>
-      <Sky sunX={335} sunY={78} />
-      <path d="M0 131 112 59l97 65 98-47 60 44 88-54 105 31v122H0Z" fill="#9dbbe4" />
-      <path d="m93 164 91-78 30-2 46-54 33 49 20-4 94 97Z" fill="#7398ce" />
-      <path d="m260 30 33 49 20-4 81 84-87-46-13 5-46-35-40 20 38-49Z" fill="#537bb8" />
-      <path d="m212 87 48-57 23 34-22-12-10 15-6-7z" fill="#f4f8ff" />
-      <path d="M0 95q102-4 219 61l42 32H0z" fill="#4973b8" />
-      <path d="M560 92q-105 7-261 63l-97 28h358z" fill="#6593cf" />
-      <path d="M0 170h560v50H0z" fill="#c6dffb" />
-      <path d="M0 122q119 4 229 63l-71 7 146 28H0zm560-14q-95 20-191 68l68 4-105 40h228z" fill="#34598f" />
-      {[80, 135, 172, 412, 438, 482].map((x, i) => (
-        <path key={x} d="M0 0-9 21h5l-10 20h7l-12 21h38L7 41h7L4 21h5z" fill="#34598f"
-          transform={`translate(${x} ${[73,107,134,125,93,83][i]}) scale(${[1.15,.97,.8,.9,1.25,1.2][i]})`} />
-      ))}
+      <Sky cx={344} cy={75} radius={51} />
+      <defs>
+        <Gradient id={`${id}-peak`} colors={['#6a85d6', '#d1e7ff']} />
+        <Gradient id={`${id}-lake`} colors={['#e4f6ff', '#80aaef']} />
+        <Gradient id={`${id}-ridge`} colors={['#3c63bb', '#749cf3']} />
+      </defs>
+      <path d="M0 82 55 66l56 14 37-19 55 36 92 18 61-27 25 2 56-35 77 29 46-28v109H0Z" fill="#b6baf1" />
+      <path d="m66 151 104-71 18 1 32-22 12 2 26-32 25 24 8 18 12 1 39 36 33-13 58 67H66Z" fill={`url(#${id}-peak)`} />
+      <path d="m258 29 25 24 8 18 12 1 39 36 40 35-80-35-13-18-13 3-8-23-19-14z" fill="#4c72bd" />
+      <path d="m199 77 21-18 12 2 26-32 25 24 8 18-21-12-12-16-16 30-5-8-27 24 11-20Z" fill="#f9fbff" />
+      <path d="M0 84q86 1 145 28t141 43q65-13 131-45t143-38v103H0Z" fill={`url(#${id}-ridge)`} />
+      <path d="M0 158h560v62H0z" fill={`url(#${id}-lake)`} />
+      <path d="M135 158h302q-98 9-143 38-59-24-159-38" fill="#86aef1" opacity=".66" />
+      <path d="M150 174h119m49 1h65m-183 16h50m59 13h101" stroke="white" strokeWidth="2" opacity=".77" />
+      <path d="M342 54q5 0 9 5 3-7 8-8m7 13q5 0 7 3 2-4 6-5" stroke="#36599f" fill="none" strokeWidth="2" strokeLinecap="round" />
+      <g fill="#2d59a4">
+        <Pines x={139} y={170} size={.58} />
+        <Pines x={402} y={172} size={.7} />
+        <path d="M0 125q116 1 230 48l-230 7zm560-16q-90 1-132 30t-103 36l235 7Z" />
+      </g>
+      <g fill="#183972">
+        <Pines x={85} y={180} size={1.25} />
+        <Pines x={454} y={184} size={1.15} />
+        <path d="M0 150q55-1 110 19t183 51H0zm560 1q-67 9-141 35l79 6-121 28h183z" />
+      </g>
     </>
   )
 }
 
 export function Chat() {
+  const id = useId()
   return (
     <>
-      <rect width="560" height="220" fill="#e2ecfc" />
-      <circle cx="285" cy="180" r="167" fill="#edf4ff" />
-      <path d="M174 49h116q21 0 21 21v48q0 22-21 22h-76l-41 26v-26q-20 0-20-22V70q0-21 21-21Z" fill="#acc5ed" />
-      <path d="M174 42h116q21 0 21 21v48q0 22-21 22h-76l-41 26v-26q-20 0-20-22V63q0-21 21-21Z" fill="white" />
-      <path d="M181 75h100m-100 22h56" stroke="#779ad4" strokeLinecap="round" strokeWidth="9" />
-      <path d="M273 91h108q21 0 21 21v42q0 21-21 21v24l-35-24h-73q-21 0-21-21v-42q0-21 21-21Z" fill="#3156b3" />
-      <path d="M273 84h108q21 0 21 21v42q0 21-21 21v24l-35-24h-73q-21 0-21-21v-42q0-21 21-21Z" fill="#4976db" />
-      {[293, 326, 359].map(x => <circle key={x} cx={x} cy="126" r="8" fill="white" />)}
+      <Sky cx={267} cy={80} />
+      <defs>
+        <Gradient id={`${id}-reply`} x={.85} colors={['#699aff', '#2858d8', '#5547cf']} />
+        <Gradient id={`${id}-message`} x={.5} colors={['#fff', '#f8fbff', '#d9e6ff']} />
+        <radialGradient id={`${id}-shadow`}>
+          <stop stopColor="#254eb6" stopOpacity=".29" />
+          <stop offset="1" stopColor="#254eb6" stopOpacity="0" />
+        </radialGradient>
+        <path id={`${id}-shape`} d="M0 35Q0 0 36 0h83q36 0 36 35v22q0 35-36 35H57l-29 18q-6 3-5-4l3-15Q0 86 0 57Z" />
+      </defs>
+      <path d="M0 89q74 3 155 56 114 74 262-15 76-47 143-49v139H0Z" fill="#c7d6ff" opacity=".48" />
+      <path d="M0 124q143 84 295 35t265-39v100H0Z" fill="#fff" opacity=".44" />
+      <ellipse cx="281" cy="189" rx="151" ry="18" fill={`url(#${id}-shadow)`} />
+      <g transform="translate(144 53) rotate(-8)">
+        <use href={`#${id}-shape`} y="5" fill="#afc7f6" />
+        <use href={`#${id}-shape`} fill={`url(#${id}-message)`} stroke="white" strokeWidth="2" />
+        <path d="M32 34h88M32 55h54" stroke="#789deb" strokeWidth="9" strokeLinecap="round" />
+        <ellipse cx="141" cy="80" rx="58" ry="35" fill={`url(#${id}-shadow)`} />
+      </g>
+      <g transform="translate(419 88) rotate(7) scale(-1 1)">
+        <use href={`#${id}-shape`} y="5" fill="#263ebe" />
+        <use href={`#${id}-shape`} fill={`url(#${id}-reply)`} stroke="#6089ff" strokeWidth="1.5" />
+        {[46, 77, 108].map(x => <circle key={x} cx={x} cy="46" r="8" fill="white" />)}
+      </g>
     </>
   )
 }

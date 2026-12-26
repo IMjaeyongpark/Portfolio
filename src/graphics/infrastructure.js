@@ -12,7 +12,7 @@ const scenes = {
 const profile = [-1, -.5, 0, 0, .5, 1]
 const attributes = [3, 3, 3, 1]
 const stride = attributes.reduce((a, b) => a + b)
-const surfaces = { metal: 0, glass: 1, light: 2, matte: 3 }
+const surfaces = { metal: 0, glass: 1, light: 2, matte: 3, tray: 4 }
 
 function geometry(build, name) {
   const vertices = []

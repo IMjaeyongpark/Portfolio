@@ -1,6 +1,8 @@
-// Use a bright reflection on the dark hardware and cobalt against white.
-export const casing = 0x17233e
-export const ink = 0x0b1120
-export const led = 0x89b4ff
-export const pulse = 0xe3edff
-export const signal = 0x446cec
+// Shared materials for the VM host, image delivery loop and SFTP pair.
+export const casing = 0x203967
+export const ceramic = 0xe1ebfc
+export const silver = 0x9db3d9
+export const sapphire = 0x205cef
+export const iris = 0x7751ed
+export const led = 0x9ddfff
+export const pulse = 0xf6fbff
