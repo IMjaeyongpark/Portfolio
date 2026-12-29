@@ -33,7 +33,7 @@ const projectItems = [
     details: [
       {
         title: '폐쇄망 서버 재구축과 DB 접근 제어',
-        text: '보안 취약점 개선을 위해 기존 RHEL 8.5 서버에 RHEL 9.8을 새로 설치했습니다. PostgreSQL 17.7과 Neo4j를 설치하고 데이터 저장 경로를 지정한 뒤, DB망에서 지정한 IP만 접속할 수 있도록 설정했습니다.',
+        text: '보안 취약점 개선을 위한 RHEL 8.5에서 9.8로의 OS 교체 이후 PostgreSQL 17.7과 Neo4j를 설치하고 데이터 저장 경로 및 접근 제어 환경을 재구성했습니다.',
       },
       {
         title: '기존 L4 환경에 서비스 배포',
