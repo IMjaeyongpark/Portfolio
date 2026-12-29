@@ -13,7 +13,7 @@ export const portfolio = {
     { type: '사내 테스트', title: '테스트 VM 자동화', icon: 'iac', description: '사내 3개 프로젝트에 IaC를 적용해 테스트 VM 8대 관리', href: '/projects/hyper-v-iac' },
     { type: '개인 프로젝트', title: 'GitOps 배포', icon: 'devops', description: 'Jenkins 빌드와 Nexus 이미지 저장을 Argo\u00a0CD 배포로 연결', href: '/projects/gitops-devops' },
   ],
-  github: 'https://github.com/IMjaeyongpark',
+  github: '',
   links: [],
 }
 
