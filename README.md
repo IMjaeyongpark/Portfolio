@@ -16,7 +16,7 @@ Linux 인프라 구축·운영과 백엔드 개발, 배포 자동화 경험을 �
 ## 주요 기능
 
 - Intro, Skills, Projects, Mini Projects, Career, AI Workspace 순서의 원 페이지 구성
-- AI Workspace: Codex ECC 템플릿 소개, 구성 목록, 작업 규모별 실행 절차 선택
+- AI Workspace에서 Codex ECC의 DevOps 스킬과 GitOps 진단 예시, 작업 규모별 검증 절차를 확인할 수 있습니다.
 - 홈에서 VM 자동화, GitOps 배포, SFTP 서버 전환 대응 장면을 선택하고 단계별 작업과 관련 자료 확인
 - WebGL 2 애니메이션 재생·정지, 화면 이탈 시 자동 정지, 모션 감소 설정과 그래픽 미지원 환경 지원
 - 카테고리별 기술 아이콘과 기술 배지
@@ -120,7 +120,7 @@ PC 왼쪽과 모바일 상단에 `Home · Skills · Projects · Career · AI Wor
 
 카드와 상세 페이지에는 경험 구분, 진행 상태(`status`), 기간을 함께 표시합니다. 결과(`outcome`)는 요약 아래에 따로 표시하고, 작업별 검증 수치는 상세 페이지의 주요 구현에 작성합니다.
 
-AI 작업 환경은 소개와 저장소 링크를 먼저 보여주고, 작업 흐름·구성·작업 규모별 절차는 기본적으로 접어 둡니다. `src/data/aiEnvironment.js`에서 모든 문구를 수정할 수 있습니다.
+AI 작업 환경은 소개와 저장소 링크를 먼저 보여주고, GitOps 진단 예시와 템플릿 구성, 작업 규모별 검증 절차는 접어 둡니다. 섹션 소개는 `src/data/portfolio.js`에서, 본문과 링크는 `src/data/aiEnvironment.js`에서 수정합니다. ECC 템플릿을 갱신할 때는 설명과 함께 근거 링크의 기준 커밋인 `revision`도 확인하세요.
 
 경력의 프로젝트명과 기간은 `career.js`의 `projectExperience(slug, description)`을 통해 프로젝트 데이터에서 가져옵니다. 구축 기간은 `period`, 별도 하자보수 기간은 `maintenancePeriod`로 작성하면 카드·상세·경력에 함께 반영됩니다. 회사별 제안·협업 경험은 `contribution`, 회사와 무관한 연구 및 전체 수상 실적은 `academicHighlights`에서 관리합니다.
 

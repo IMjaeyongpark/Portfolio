@@ -44,6 +44,6 @@ export const sections = {
   },
   'ai-environment': {
     title: 'AI Workspace',
-    description: '프로젝트마다 개발 규칙과 검증 절차를 재사용할 수 있도록 정리한 개인 작업 환경입니다.',
+    description: 'Herdr에 Codex CLI 전용 작업 공간을 만들고, 프로젝트별 점검 절차를 템플릿으로 관리합니다.',
   },
 }

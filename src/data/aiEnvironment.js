@@ -1,30 +1,86 @@
+const github = 'https://github.com/IMjaeyongpark/codex-ecc-template'
+const revision = '9e39b8c61d9ba5283dd1591cfd7579e31077f059'
+const file = (path) => `${github}/blob/${revision}/${path}`
+const directory = (path) => `${github}/tree/${revision}/${path}`
+
 export const aiEnvironment = {
-  headline: '작업 규모에 맞춰 선택하는\nCodex 개발 절차',
-  description: 'Codex CLI에서 사용할 지침과 스킬, 읽기 전용 에이전트와 MCP 설정을 하나의 템플릿으로 구성했습니다. 작은 수정과 대규모 변경에 각각 필요한 테스트와 리뷰 범위를 정했습니다.',
-  detailsLabel: '템플릿 구성과 작업 절차',
   name: 'Codex ECC Template',
-  github: 'https://github.com/IMjaeyongpark/codex-ecc-template',
-  linkLabel: 'GitHub',
+  headline: '인프라 변경 검토와\n배포 이력 추적',
+  description: 'ECC를 기반으로 DevOps 스킬 9개를 작성했습니다. Terraform 변경 계획에서 기존 VM의 교체 원인을 찾거나, 빌드한 이미지와 실제 배포된 이미지를 대조하는 절차를 담았습니다.',
   tags: ['Codex CLI', 'ECC', 'Skills', 'MCP'],
-  flowTitle: '템플릿의 작업 흐름',
+  github,
+  linkLabel: 'GitHub',
+  detailsLabel: 'GitOps 진단 예시와 템플릿 구성',
+  flowTitle: 'Jenkins 빌드는 성공했는데 배포 버전이 그대로라면?',
+  flowSource: { label: '$ecc:gitops-delivery', href: file('.agents/skills/gitops-delivery/SKILL.md') },
   flow: [
-    { title: '요청과 맥락 확인', description: '프로젝트 지침과 공통·언어별 규칙을 확인합니다.' },
-    { title: '변경 계획과 승인', description: '첫 수정 전에 변경 범위·이유·검증 방법을 제시하고, 승인된 범위에서 진행하도록 지시합니다.' },
-    { title: '필요한 도구로 구현', description: '메인 에이전트가 구현하고, 필요할 때 탐색·리뷰·문서 조사 에이전트의 도움을 받도록 구성합니다.' },
-    { title: '범위에 맞는 검증', description: '변경 규모에 맞춰 검사·테스트·리뷰를 수행합니다.' },
+    {
+      title: 'Jenkins 빌드 기록',
+      description: '프론트엔드와 백엔드가 각각 어떤 커밋을 빌드했고 어떤 테스트를 실행했는지 확인합니다.',
+    },
+    {
+      title: 'Nexus 이미지',
+      description: '커밋 ID로 만든 태그가 가리키는 이미지의 고유 식별자(digest)를 확인합니다.',
+    },
+    {
+      title: 'Helm 배포 설정',
+      description: '환경별 설정을 순서대로 적용했을 때 최종 매니페스트에 어떤 이미지 태그가 남는지 확인합니다.',
+    },
+    {
+      title: 'Argo CD와 Kubernetes',
+      description: 'Argo CD가 동기화한 커밋에 변경이 포함됐는지 확인하고, Pod에서 실행 중인 이미지를 Nexus 기록과 대조합니다.',
+    },
   ],
-  structureTitle: '프로젝트에 맞게 조합하는 구성',
+  structureTitle: '템플릿 구성과 검증',
   structure: [
-    { title: '작업 지침과 규칙', icon: 'backend', path: 'AGENTS.md · rules/', description: '공통·언어별 규칙과 작업 규모별 절차를 분리했습니다. 지침이 충돌하면 루트 AGENTS.md의 작업 규모 기준을 우선하도록 정리했습니다.' },
-    { title: '스킬과 읽기 전용 에이전트', icon: 'iac', path: '.agents/skills/ · .codex/agents/', description: '필요한 스킬만 참조하고, 코드 탐색·리뷰·공식 문서 조사 역할을 읽기 전용으로 설정해 구현 작업을 보조하도록 구성했습니다.' },
-    { title: '도구와 실행 설정', icon: 'devops', path: '.codex/config.toml · MCP', description: 'GitHub·Context7·Exa·Playwright의 실행 설정과 Windows·macOS/Linux용 환경 변수 로더를 마련했습니다. 인증과 실제 연결 여부는 실행 환경에서 확인합니다.' },
-    { title: '템플릿 구성 검증', icon: 'backend', path: 'scripts/validate_template.py', description: 'TOML·JSON 문법, 역할·플러그인 경로, OS별 설정과 MCP 명령의 일치 여부를 검사합니다. 누락된 경로와 설정 불일치 등을 확인하는 회귀 테스트도 포함했습니다.' },
+    {
+      title: '작업별 스킬 32개',
+      icon: 'iac',
+      source: { label: 'DevOps 스킬 목록', href: file('README.md#devops-스킬') },
+      description: '전체 스킬 중 운영 점검에 필요한 9개를 따로 정리했습니다. Kubernetes 장애 진단, PostgreSQL 실행 계획 분석, Ansible 재실행 시 변경 범위 검토 등이 포함됩니다.',
+    },
+    {
+      title: '전문 에이전트 3종',
+      icon: 'backend',
+      source: { label: '.codex/agents/', href: directory('.codex/agents') },
+      description: '코드 탐색, 변경 검토, 공식 문서 조사를 분리했습니다. 각 역할에 파일을 수정하지 않도록 지시하며, 실제 권한은 상위 세션을 따릅니다.',
+    },
+    {
+      title: '필요할 때만 켜는 MCP 서버',
+      icon: 'devops',
+      source: { label: '.codex/config.toml', href: file('.codex/config.toml') },
+      description: 'Windows, macOS, Linux에서 같은 설정을 씁니다. GitHub, Context7, Exa, Playwright는 기본으로 꺼 두고 해당 세션에 필요한 서버만 켭니다.',
+    },
+    {
+      title: '오프라인 검증',
+      icon: 'certificate',
+      source: { label: 'scripts/', href: directory('scripts') },
+      description: '설정 문법과 역할별 파일 경로를 검사합니다. 테스트용 키로 각 MCP 서버에 필요한 인증 정보만 전달되는지도 확인합니다.',
+    },
   ],
-  workflowTitle: '작업 규모에 따라 달라지는 절차',
-  workflowDescription: '템플릿에 정의한 실행 원칙입니다. 필요한 절차와 검증 범위를 작업에 맞춰 선택합니다.',
+  workflowTitle: '작업 규모별 검증 절차',
+  workflowSource: { label: 'AGENTS.md', href: file('AGENTS.md') },
+  workflowDescription: '수정 전에 변경 범위와 이유, 영향, 검증 방법을 공유하고 승인받도록 정했습니다.',
   workflows: [
-    { id: 'small', label: '소형 작업', description: '변경 대상 파일을 확인하고 작은 수정을 직접 처리합니다.', steps: ['대상 확인', '수정', '관련 검사·테스트'], note: '승인된 범위에서 진행하며, 별도 에이전트나 전체 테스트는 더 큰 위험이 드러날 때만 사용하도록 지시합니다.' },
-    { id: 'medium', label: '중형 작업', description: '짧은 계획을 세운 뒤 변경 동작에 맞는 테스트와 자체 리뷰를 진행합니다.', steps: ['짧은 계획', '구현', '관련 테스트', '자체 리뷰', '최종 빌드'], note: '독립적인 조사나 리뷰가 도움이 될 때 전문 에이전트를 최대 1개 사용하도록 지시합니다.' },
-    { id: 'large', label: '대형·고위험 작업', description: '설계와 전문 리뷰를 포함하고, 새 기능이나 결함 수정에는 TDD를 적용하도록 지시합니다.', steps: ['설계', '구현·필요 시 TDD', '전문 리뷰', '통합 테스트·빌드', '필요 시 E2E·API 검증'], note: '병렬 에이전트 수와 생성 깊이를 템플릿 설정으로 제한하고, 스킬과 MCP는 필요한 작업에서 선택적으로 사용합니다.' },
+    {
+      id: 'small',
+      label: '소형 작업',
+      description: '영향 범위가 분명한 수정은 메인 에이전트가 직접 처리합니다.',
+      steps: ['관련 파일 확인', '수정', '영향 범위 검사'],
+    },
+    {
+      id: 'medium',
+      label: '중형 작업',
+      description: '변경한 동작을 테스트하고 직접 리뷰한 뒤 빌드가 필요한 프로젝트는 한 번 빌드합니다.',
+      steps: ['계획', '구현', '동작 테스트', '자체 리뷰', '필요 시 빌드'],
+      note: '별도 조사나 검토가 필요하면 전문 에이전트를 최대 1개 사용합니다.',
+    },
+    {
+      id: 'large',
+      label: '대형·고위험 작업',
+      description: '여러 서비스에 영향을 주는 변경은 구현 전에 실패 사례를 재현하고, 전문 리뷰와 통합 테스트를 거칩니다.',
+      steps: ['설계', '실패 사례 재현', '구현', '전문 리뷰', '통합 테스트·빌드'],
+      note: '세션당 전문 에이전트는 최대 2개까지 병렬로 실행하고, 작업 위임은 한 단계로 제한했습니다.',
+    },
   ],
 }
