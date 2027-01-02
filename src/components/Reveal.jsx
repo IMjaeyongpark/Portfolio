@@ -48,7 +48,7 @@ export default function Reveal({ children, className = '', delay = 0, animate = 
       ref={elementRef}
       data-reveal={animate ? 'scroll' : undefined}
       className={`reveal ${state === 'visible' ? 'reveal-visible' : 'reveal-pending'} ${className}`}
-      style={animate ? { '--reveal-delay': `${Math.max(0, Math.min(delay, 60))}ms` } : undefined}
+      style={animate ? { '--reveal-delay': `${Math.max(0, Math.min(delay, 280))}ms` } : undefined}
     >
       {children}
     </div>

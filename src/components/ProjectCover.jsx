@@ -20,7 +20,7 @@ export default function ProjectCover({ project }) {
   }
   const Illustration = illustrations[project.slug]
   return (
-    <div className="project-cover absolute inset-0 flex items-center justify-center overflow-hidden" aria-hidden="true">
+    <div className="project-cover absolute inset-0 flex items-center justify-center overflow-clip" aria-hidden="true">
       {Illustration ? (
         <svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
           <Illustration />

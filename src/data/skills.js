@@ -1,38 +1,42 @@
 export const skillGroups = [
   {
-    category: 'Server / Network', icon: 'server', tone: 'slate',
-    skills: ['Nginx', 'Linux', 'RHEL', 'Rocky Linux', 'NFS', 'SFTP'],
-    related: ['Paramiko', 'WebtoB', 'JEUS'],
+    category: 'Infrastructure', icon: 'cloud', tone: 'slate',
+    skills: ['Linux', 'RHEL', 'Rocky Linux', 'Hyper-V', 'GCP', 'KT Cloud'],
+    related: ['NFS', 'SFTP', 'AWS EC2', 'AWS S3'],
   },
   {
-    category: 'DevOps', icon: 'devops', tone: 'indigo',
-    skills: ['Docker', 'Kubernetes', 'Jenkins', 'Argo CD', 'Helm', 'Nexus'],
-    related: ['Prometheus', 'Grafana', 'GitHub Actions', 'AWS CodeDeploy'],
+    category: 'Container', icon: 'iac', tone: 'indigo',
+    skills: ['Docker', 'Docker Compose', 'Kubernetes', 'Helm', 'Calico'],
+    related: ['Prometheus', 'Grafana'],
   },
   {
-    category: 'Infra / IaC', icon: 'iac', tone: 'indigo',
-    skills: ['Terraform', 'Ansible', 'Packer', 'Hyper-V', 'PowerShell'],
-    related: ['IaC'],
+    category: 'IaC & Automation', icon: 'backend', tone: 'indigo',
+    skills: ['Terraform', 'Ansible', 'Packer', 'PowerShell', 'Python'],
+    related: ['IaC', 'Paramiko'],
   },
   {
-    category: 'Cloud', icon: 'cloud', tone: 'indigo',
-    skills: ['GCP', 'KT Cloud', 'AWS EC2'],
-    related: ['AWS S3'],
+    category: 'CI/CD & GitOps', icon: 'devops', tone: 'indigo',
+    skills: ['Jenkins', 'Argo CD', 'Nexus', 'GitHub Actions', 'Git'],
+    related: ['GitHub', 'GitHub App', 'AWS CodeDeploy'],
+  },
+  {
+    category: 'Web & Middleware', icon: 'server', tone: 'slate',
+    skills: ['Nginx', 'WebtoB', 'JEUS'],
+    related: ['Codex CLI', 'ECC', 'Skills', 'MCP'],
+  },
+  {
+    category: 'Data Engineering', icon: 'github', tone: 'blue',
+    skills: ['Apache NiFi', 'NiFi Registry', 'Spring Batch'],
+  },
+  {
+    category: 'Database', icon: 'database', tone: 'blue',
+    skills: ['PostgreSQL', 'MariaDB', 'Neo4j'],
+    related: ['Oracle', 'MongoDB Atlas'],
   },
   {
     category: 'Backend', icon: 'backend', tone: 'blue',
-    skills: ['Java', 'Spring Boot', 'Spring', 'Spring Batch', 'Python', 'Flask'],
-    related: ['NestJS', 'JSP', 'Thymeleaf', 'SSE', 'JWT', 'WebClient'],
-  },
-  {
-    category: 'Data / Database', icon: 'database', tone: 'blue',
-    skills: ['PostgreSQL', 'MariaDB', 'Neo4j', 'MongoDB Atlas', 'Apache NiFi'],
-    related: ['NiFi Registry'],
-  },
-  {
-    category: 'Collaboration / Tools', icon: 'briefcase', tone: 'slate',
-    skills: ['Git', 'GitHub', 'Figma', 'Notion'],
-    related: ['GitHub App', 'Codex CLI', 'ECC', 'Skills', 'MCP'],
+    skills: ['Java', 'Spring Boot', 'NestJS'],
+    related: ['Spring', 'Flask', 'JSP', 'Thymeleaf', 'SSE', 'JWT', 'WebClient'],
   },
 ]
 

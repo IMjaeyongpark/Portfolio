@@ -1,0 +1,69 @@
+.career-timeline {
+  --dot-center: .6875rem;
+  padding-left: 1px;
+}
+.career-timeline > li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+/* Include the gap in each segment so it ends exactly at the next dot. */
+.career-timeline > li:not(:last-child) { padding-bottom: 2rem; }
+.career-timeline > li:not(:last-child)::before,
+.career-timeline > li:not(:last-child)::after {
+  position: absolute;
+  top: var(--dot-center);
+  left: -1px;
+  width: 2px;
+  height: 100%;
+}
+.career-timeline > li:not(:last-child)::before {
+  content: "";
+  background: var(--color-line);
+}
+.career-dot {
+  position: absolute;
+  top: var(--dot-center);
+  left: 0;
+  transform: translate(-50%, -50%);
+  width: .625rem;
+  height: .625rem;
+  border: 2px solid var(--color-surface);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 1px var(--color-primary);
+}
+
+@keyframes career-fill {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes career-marker {
+  0% { background: var(--color-surface); box-shadow: 0 0 0 1px var(--color-edge); }
+  7%, 90% { background: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary), 0 0 0 6px var(--color-accent-soft); }
+  100% { background: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+}
+@supports (view-timeline-name: --career-entry) and (animation-range: entry-crossing) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-input="keyboard"]) .career-timeline > li {
+      view-timeline-name: --career-entry;
+      /* Cap the inset so the final dot fills before the section leaves. */
+      view-timeline-inset: 0 calc(min(38%, 16rem) + var(--dot-center));
+
+      &:not(:last-child)::after {
+        content: "";
+        background: var(--color-primary);
+        transform-origin: top;
+        animation: career-fill linear both;
+      }
+      .career-dot {
+        z-index: 1;
+        animation: career-marker linear both;
+      }
+      &:not(:last-child)::after, .career-dot {
+        animation-duration: auto;
+        animation-timeline: --career-entry;
+        animation-range: entry-crossing 0% entry-crossing 100%;
+      }
+    }
+  }
+}

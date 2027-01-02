@@ -5,7 +5,7 @@ import { ProjectSummary, ProjectLinks } from './ProjectSummary'
 export default function ProjectCard({ project, basePath = 'projects', compact }) {
   const detailHref = `/${basePath}/${project.slug}`
   return (
-    <article className="card project-card relative flex h-full flex-col overflow-hidden">
+    <article className="card project-card relative flex h-full flex-col overflow-clip">
       <div className={`project-visual relative shrink-0 ${project.architecture ? 'project-architecture' : ''}`}>
         <ProjectCover project={project} />
       </div>

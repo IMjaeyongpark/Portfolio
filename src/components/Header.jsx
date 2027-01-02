@@ -69,11 +69,14 @@ export default function Header() {
 
     let observer
     const observeSections = () => {
+      const height = window.innerHeight
+      if (!height) return
       observer?.disconnect()
-      const offset = parseFloat(getComputedStyle(document.getElementById('top')).scrollMarginTop)
-      marker = offset + Math.round((window.innerHeight - offset) * .42)
+      const margin = parseFloat(getComputedStyle(document.getElementById('top')).scrollMarginTop)
+      const offset = Math.min(height - 1, Math.max(0, margin || 0))
+      marker = offset + Math.round((height - offset) * .42)
       observer = new IntersectionObserver(updateActiveSection, {
-        rootMargin: `-${offset}px 0px -${window.innerHeight - marker}px 0px`,
+        rootMargin: `${-offset}px 0px ${marker - height}px 0px`,
       })
       document.querySelectorAll('main > section').forEach((section) => observer.observe(section))
       updateActiveSection()

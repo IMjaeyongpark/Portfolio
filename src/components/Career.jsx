@@ -5,6 +5,7 @@ import { academicHighlights, careerItems } from '../data/career'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import ProjectPeriod from './ProjectPeriod'
+import './Career.css'
 
 export default function Career() {
   const heading = useRef(null)
@@ -58,10 +59,10 @@ export default function Career() {
                   )}
                 </div>
 
-                <ol className="career-timeline relative space-y-8 border-l border-line pl-6">
+                <ol className="career-timeline">
                   {career.experiences.map((experience) => (
-                    <li key={`${experience.title}-${experience.period}`} className="relative">
-                      <span className="absolute top-1.5 -left-[1.78rem] size-2.5 rounded-full border-2 border-surface bg-primary ring-1 ring-accent/50" />
+                    <li key={`${experience.title}-${experience.period}`}>
+                      <span className="career-dot" aria-hidden="true" />
                       <Reveal animate>
                         <div className="text-sm font-medium tabular-nums"><ProjectPeriod period={experience.period} maintenancePeriod={experience.maintenancePeriod} /></div>
                         <h4 className="mt-1.5 text-lg font-bold tracking-[-0.02em] text-ink">
