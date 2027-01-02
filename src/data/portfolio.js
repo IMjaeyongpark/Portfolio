@@ -3,7 +3,7 @@ export const portfolio = {
   brand: 'PORTFOLIO',
   role: 'DevOps Engineer',
   intro: 'Linux 인프라를 구축하고\n배포와 운영을 자동화합니다',
-  supportingText: '백엔드 개발 경험을 바탕으로 운영 문제의 원인을 찾고 반복 작업을 코드로 옮깁니다. 사내 3개 프로젝트에서 Packer·Terraform·Ansible로 테스트 VM 8대를 구축했습니다. 온프레미스 서비스를 Kubernetes로 이전하고 공공기관 폐쇄망 인프라를 재구성했습니다. 개인 프로젝트에서는 GCP에 Kubernetes 클러스터를 직접 구축하고 Jenkins·Nexus·Argo CD로 GitOps 배포를 자동화했습니다.',
+  supportingText: '백엔드 개발 경험을 살려 운영 문제를 해결하고 반복 작업을 코드로 옮깁니다.',
   projectLinkLabel: '프로젝트 살펴보기',
   homeCaption: 'Development · Deployment · Operations',
   focusTitle: 'Experience in practice',
